@@ -1,0 +1,3450 @@
+/* ============================================
+   macOS-style Design System — Dark Default
+   Heavy Apple Animations
+   ============================================ */
+
+/* ---- Dark Theme (default) ---- */
+:root,
+[data-theme="dark"] {
+    --bg-page: #161618;
+    --bg-content: #1e1e1e;
+    --bg-sidebar: rgba(48, 48, 50, 0.72);
+    --bg-float: rgba(30, 30, 32, 0.60);
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-active: rgba(255, 255, 255, 0.10);
+    --bg-active-accent: rgba(10, 132, 255, 0.22);
+    --text-primary: #f5f5f7;
+    --text-secondary: #98989d;
+    --text-tertiary: #636366;
+    --accent: #0a84ff;
+    --accent-glow: rgba(10, 132, 255, 0.25);
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-hover: rgba(255, 255, 255, 0.12);
+    --glass-bg-active: rgba(255, 255, 255, 0.03);
+    --border-sidebar: rgba(255, 255, 255, 0.09);
+    --sidebar-shadow: 8px 0 32px rgba(0, 0, 0, 0.50),
+                      0 0 0 0.5px rgba(255, 255, 255, 0.05);
+    --float-shadow: 0 8px 40px rgba(0, 0, 0, 0.55),
+                    0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --float-border: rgba(255, 255, 255, 0.08);
+    --overlay-bg: rgba(0, 0, 0, 0.5);
+    --modal-bg: rgba(40, 40, 42, 0.75);
+    --modal-border: rgba(255, 255, 255, 0.08);
+    --modal-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    /* Flat glass: top-edge highlight, hairline edge, faint bottom edge (4 entries — the QR morph interpolates this list) */
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                   inset 0 0 0 0.5px rgba(255, 255, 255, 0.10),
+                   inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+                   inset 0 0 0 0 transparent;
+    --glass-inset-pressed: inset 0 2px 5px rgba(0, 0, 0, 0.45),
+                           inset 0 -1px 0.5px rgba(255, 255, 255, 0.10),
+                           inset 0 0 0 0.5px rgba(255, 255, 255, 0.06),
+                           inset 0 0 0 0 transparent;
+    --btn-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+    --btn-shadow-pressed: 0 1px 4px rgba(0, 0, 0, 0.35);
+    --sidebar-heading: rgba(255, 255, 255, 0.52);   /* 4.9:1 on the sidebar */
+    --sidebar-selection: rgba(255, 255, 255, 0.11);
+    --sidebar-label: rgba(255, 255, 255, 0.88);
+    /* Apple system colours (dark variants) */
+    --system-red: #ff453a;
+    --system-orange: #ff9f0a;
+    --system-yellow: #ffd60a;
+    --system-green: #30d158;
+    --system-blue: #0a84ff;
+    --system-purple: #bf5af2;
+    --system-gray: #8e8e93;
+    /* Gate results — helmet · no helmet (unsure grey kept as a neutral for status dots) */
+    --status-helmet: #26b14a;   /* deeper than systemGreen to stay in the dark lightness band */
+    --status-unsure: #8e8e93;
+    --status-none: #ff453a;
+    --card-bg: #262628;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --chart-grid: rgba(255, 255, 255, 0.07);
+    --chart-axis: rgba(255, 255, 255, 0.18);
+    --seg-thumb: #5a5a5e;
+    --seg-track: rgba(118, 118, 128, 0.24);
+    --card-shadow: none;
+}
+
+/* ---- Light Theme ---- */
+[data-theme="light"] {
+    --bg-page: #f0f0f5;
+    --bg-content: #f5f5f7;          /* grouped background: white cards stand out on it */
+    --bg-sidebar: rgba(229, 229, 234, 0.88);
+    --bg-float: rgba(255, 255, 255, 0.80);
+    --bg-hover: rgba(0, 0, 0, 0.05);
+    --bg-active: rgba(0, 0, 0, 0.08);
+    --bg-active-accent: rgba(0, 122, 255, 0.12);
+    --text-primary: #1d1d1f;
+    --text-secondary: #56565b;       /* 7.3:1 on white, 6.7:1 on the page */
+    --text-tertiary: #8e8e93;
+    --accent: #007aff;
+    --accent-glow: rgba(0, 122, 255, 0.20);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-bg-hover: #ffffff;
+    --glass-bg-active: rgba(229, 229, 234, 0.95);
+    --border-sidebar: rgba(0, 0, 0, 0.10);
+    --sidebar-shadow: 6px 0 28px rgba(0, 0, 0, 0.10),
+                      0 0 0 0.5px rgba(0, 0, 0, 0.05);
+    --float-shadow: 0 8px 32px rgba(0, 0, 0, 0.14),
+                    0 0 0 0.5px rgba(0, 0, 0, 0.08);
+    --float-border: rgba(0, 0, 0, 0.10);
+    --overlay-bg: rgba(0, 0, 0, 0.25);
+    --modal-bg: rgba(255, 255, 255, 0.90);
+    --modal-border: rgba(0, 0, 0, 0.10);
+    --modal-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                   inset 0 0 0 0.5px rgba(0, 0, 0, 0.14),
+                   inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+                   inset 0 0 0 0 transparent;
+    --glass-inset-pressed: inset 0 2px 5px rgba(0, 0, 0, 0.14),
+                           inset 0 -1px 0.5px rgba(255, 255, 255, 0.70),
+                           inset 0 0 0 0.5px rgba(0, 0, 0, 0.06),
+                           inset 0 0 0 0 transparent;
+    --btn-shadow: 0 2px 10px -1px rgba(0, 0, 0, 0.16);
+    --btn-shadow-pressed: 0 1px 3px rgba(0, 0, 0, 0.10);
+    --sidebar-heading: rgba(0, 0, 0, 0.60);         /* 5.4:1 on the sidebar */
+    --sidebar-selection: rgba(0, 0, 0, 0.10);
+    --sidebar-label: rgba(0, 0, 0, 0.88);
+    /* Apple system colours (light variants) */
+    --system-red: #ff3b30;
+    --system-orange: #ff9500;
+    --system-yellow: #ffcc00;
+    --system-green: #34c759;
+    --system-blue: #007aff;
+    --system-purple: #af52de;
+    --system-gray: #8e8e93;
+    --status-helmet: #28a745;       /* darker than systemGreen: 3.1:1 on white */
+    --status-unsure: #7c7c80;       /* 4.1:1 on white */
+    --status-none: #ff3b30;
+    --card-bg: #ffffff;
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.05);
+    --chart-grid: rgba(0, 0, 0, 0.09);
+    --chart-axis: rgba(0, 0, 0, 0.30);
+    --seg-thumb: #ffffff;
+    --seg-track: rgba(118, 118, 128, 0.14);
+}
+
+/* ---- Shared tokens ---- */
+:root {
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-pill: 980px;
+    /* roomier on laptop/desktop screens, like Finder at default text size */
+    --sidebar-width: clamp(264px, 21vw, 320px);
+    --sidebar-margin: 10px;
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.3, 0.64, 1);
+    --bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* iOS sheet / UIKit-like curves */
+    --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+    --spring-soft: cubic-bezier(0.3, 1.22, 0.5, 1);
+    --transition-fast: 0.18s var(--ease-out-expo);
+    --transition-smooth: 0.45s var(--ease-out-expo);
+    --transition-spring: 0.55s var(--spring);
+    --transition-bounce: 0.5s var(--bounce);
+    --transition-theme: 0.4s ease;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Apple devices: SF + Sukhumvit Set (system). Everywhere else: Anuphan for Thai and Latin,
+       so mixed lines like "ตรวจ 459 คน" share one design. Local Thai fonts follow as offline fallbacks. */
+    font-family: -apple-system, BlinkMacSystemFont, 'Anuphan', 'SF Pro Text', 'SF Pro Display',
+                 'Sukhumvit Set', 'Thonburi', 'Noto Sans Thai', 'Noto Sans Thai UI',
+                 'Leelawadee UI', 'Helvetica Neue', 'Inter', Helvetica, Arial, Tahoma, sans-serif;
+    font-feature-settings: 'kern', 'ss01';
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--text-primary);
+    user-select: none;
+}
+
+body {
+    /* one continuous surface: the glass sidebar floats over the same colour as the content */
+    background: var(--bg-content);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    transition: background var(--transition-theme);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* the hidden attribute always wins over component display rules */
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--accent-glow);
+}
+
+/* No transitions until the first frame has painted (prevents load-time flicker) */
+.preload *,
+.preload *::before,
+.preload *::after {
+    transition: none !important;
+}
+
+/* Apple-style focus ring — keyboard only */
+:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 2px;
+}
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Thin overlay-style scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-active) transparent;
+}
+
+/* ============================================
+   App Layout
+   ============================================ */
+.app {
+    display: flex;
+    min-height: 100dvh;
+}
+
+/* ============================================
+   Sidebar — floating transparent blur plate
+   ============================================ */
+.sidebar {
+    position: fixed;
+    top: var(--sidebar-margin);
+    left: var(--sidebar-margin);
+    z-index: 100;
+    width: var(--sidebar-width);
+    height: calc(100dvh - var(--sidebar-margin) * 2);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-sidebar);
+    backdrop-filter: saturate(180%) blur(40px);
+    -webkit-backdrop-filter: saturate(180%) blur(40px);
+    border: 0.5px solid var(--border-sidebar);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--sidebar-shadow);
+    padding: 18px 14px;
+    /* Enter animation */
+    /* `backwards` (not `both`): a `both` fill keeps holding the end
+       keyframe forever and overrides the hidden state below */
+    animation: sidebarEnter 0.45s var(--ease-ios) backwards;
+    transform-origin: left center;
+    transition:
+        transform 0.6s var(--ease-ios) 0.08s,
+        opacity 0.35s var(--ease-out-expo) 0.08s,
+        filter 0.5s var(--ease-ios) 0.08s,
+        visibility 0s linear 0s,
+        background var(--transition-theme),
+        box-shadow var(--transition-theme),
+        border-color var(--transition-theme);
+}
+
+@keyframes sidebarEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+[data-nav="floating"] .sidebar {
+    animation: none;
+    transform: translateX(calc(-100% - var(--sidebar-margin) * 2)) scale(0.96);
+    opacity: 0;
+    filter: blur(6px);
+    visibility: hidden;
+    pointer-events: none;
+    /* leave immediately; become invisible once the slide has finished */
+    transition:
+        transform 0.5s var(--ease-ios),
+        opacity 0.3s ease 0.1s,
+        filter 0.4s var(--ease-ios),
+        visibility 0s linear 0.5s,
+        background var(--transition-theme),
+        box-shadow var(--transition-theme),
+        border-color var(--transition-theme);
+}
+
+/* ---- Sidebar Header ---- */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 18px;
+    gap: 10px;
+}
+
+.sidebar-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    min-width: 0;
+    text-wrap: balance;
+    color: var(--text-primary);
+    transition: color var(--transition-theme);
+}
+
+/* two rows: the tool buttons on top (like a Mac window toolbar), then the school
+   emblem and title with the full width, so the title stays on one or two lines */
+.sidebar-header:has(.sidebar-brand) {
+    flex-wrap: wrap;
+    row-gap: 14px;
+}
+
+.sidebar-header:has(.sidebar-brand) .header-actions {
+    order: -1;
+    margin-left: auto;
+}
+
+/* school emblem before the title */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 0 100%;
+}
+
+.sidebar-logo {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ============================================
+   Circle Glass Buttons — flat frosted glass
+   clear blur · one hairline highlight on the top edge · soft drop shadow
+   ============================================ */
+.glass-circle-btn,
+.float-toggle-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    color: var(--text-secondary);
+    box-shadow: var(--btn-shadow), var(--glass-inset);
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.25s var(--ease-out-expo),
+        box-shadow 0.25s ease;
+}
+
+/* hover lightens the glass; only a press changes the size (pointing-devices: no growing on hover) */
+.glass-circle-btn:hover,
+.float-toggle-btn:hover {
+    background-color: var(--glass-bg-hover);
+    color: var(--text-primary);
+}
+
+.glass-circle-btn:active,
+.float-toggle-btn:active {
+    transform: scale(0.94);
+    background-color: var(--glass-bg-active);
+    color: var(--text-primary);
+    box-shadow: var(--btn-shadow-pressed), var(--glass-inset-pressed);
+    transition:
+        transform 0.1s ease,
+        background-color 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+.btn-icon {
+    position: relative;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s var(--ease-out-expo);
+}
+
+/* ============================================
+   Sidebar tool buttons — plain, like Finder's toolbar items.
+   The sidebar is already glass; a glass drop on top of it would be
+   glass on glass (liquid-glass.md › Review checklist, Restraint).
+   ============================================ */
+.sidebar-tool-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: default;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        transform 0.2s var(--ease-out-expo);
+}
+
+.sidebar-tool-btn .btn-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.sidebar-tool-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.sidebar-tool-btn:active {
+    background: var(--bg-active);
+    transform: scale(0.94);
+    transition: transform 0.08s ease, background 0.08s ease;
+}
+
+/* Theme toggle — icons crossfade with a quarter turn */
+#themeToggle .btn-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -9px 0 0 -9px;
+    transition:
+        opacity 0.25s var(--ease-out-expo),
+        transform 0.4s var(--ease-ios);
+}
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+[data-theme="dark"] .icon-sun,
+[data-theme="light"] .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* Smooth whole-page colour change while switching theme */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        fill 0.4s ease,
+        stroke 0.4s ease !important;
+}
+.theme-switching #themeToggle .btn-icon {
+    transition:
+        opacity 0.25s var(--ease-out-expo),
+        transform 0.4s var(--ease-ios) !important;
+}
+
+/* ============================================
+   QR Overlay — morph from button
+   ============================================ */
+.qr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.qr-overlay.open {
+    pointer-events: all;
+    visibility: visible;
+}
+
+/* stay painted while morphing back into the button */
+.qr-overlay.closing {
+    visibility: visible;
+    pointer-events: none;
+}
+
+.qr-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-expo);
+}
+
+.qr-overlay.open .qr-backdrop {
+    opacity: 1;
+}
+
+.qr-overlay.closing .qr-backdrop {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* The shell is what morphs: JS animates it from the button's
+   circle along a curved path into this resting card shape. */
+.qr-modal {
+    position: relative;
+    width: 320px;
+    height: var(--qr-h, 340px);
+    overflow: hidden;
+    background: var(--modal-bg);
+    backdrop-filter: saturate(180%) blur(40px);
+    -webkit-backdrop-filter: saturate(180%) blur(40px);
+    border: 0.5px solid var(--modal-border);
+    border-radius: var(--radius-xl);
+    /* same shape as the button's shadow list so the two interpolate */
+    box-shadow: var(--modal-shadow), var(--glass-inset);
+    color: var(--text-secondary);
+    will-change: transform, width, height;
+    /* 3D tilt — values written every frame by the spring in node.js */
+    transform: perspective(900px)
+               rotateX(var(--rx, 0deg))
+               rotateY(var(--ry, 0deg))
+               scale(var(--ts, 1));
+    touch-action: none;
+}
+
+/* Specular sheen that follows the cursor across the glass */
+.qr-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--go, 0);
+    background:
+        radial-gradient(
+            circle at var(--gx, 50%) var(--gy, 0%),
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(255, 255, 255, 0.07) 28%,
+            transparent 60%
+        );
+    mix-blend-mode: plus-lighter;
+}
+
+[data-theme="light"] .qr-glare {
+    mix-blend-mode: normal;
+    background:
+        radial-gradient(
+            circle at var(--gx, 50%) var(--gy, 0%),
+            rgba(255, 255, 255, 0.65) 0%,
+            rgba(255, 255, 255, 0.18) 30%,
+            transparent 60%
+        );
+}
+
+/* rim light: the edge nearest the cursor catches a little more light */
+.qr-glare::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+        circle at var(--gx, 50%) var(--gy, 0%),
+        rgba(255, 255, 255, 0.45),
+        transparent 45%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* once it has landed, the card follows its content (switching tabs can add a line) */
+.qr-overlay.open:not(.closing) .qr-modal {
+    transition: height 0.25s var(--ease-ios);
+}
+
+.qr-morph-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Content is laid out at final size and revealed from the centre */
+.qr-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    padding: 24px;
+    transform: translate(-50%, -50%);
+}
+
+/* quiet reveal: the shell carries the motion, the content just settles into it */
+.qr-inner > * {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+
+.qr-overlay.content-in .qr-inner > * {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.25s ease-out,
+        transform 0.3s var(--ease-ios);
+}
+
+.qr-overlay.content-in .qr-inner > *:nth-child(2) {
+    transition-delay: 0.04s;
+}
+
+.qr-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.qr-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.qr-close-btn {
+    width: 30px;
+    height: 30px;
+}
+
+.qr-close-btn .btn-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.qr-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.qr-code {
+    /* parallax: the code floats slightly above the glass while tilting */
+    translate: var(--px, 0px) var(--py, 0px);
+    filter: drop-shadow(calc(var(--px, 0px) * -0.6) calc(4px + var(--py, 0px) * -0.6) 10px rgba(0, 0, 0, 0.28));
+    width: 200px;
+    height: 200px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #fff;   /* codes stay dark-on-white in dark mode too: phones read that best */
+}
+
+.qr-code svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* a new code (other tab) fades in rather than snapping */
+    animation: qrSwap 0.2s ease-out;
+}
+
+@keyframes qrSwap {
+    from { opacity: 0; }
+}
+
+.qr-code:empty {
+    background: var(--seg-track);
+}
+
+.qr-tabs button {
+    min-width: 0;
+    flex: 1;
+    padding: 0 12px;
+}
+
+.qr-url {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--seg-track);
+    font: inherit;
+    color: inherit;
+    cursor: default;
+    transition: background 0.15s ease, transform 0.15s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+    .qr-url:hover {
+        background: color-mix(in srgb, var(--seg-track), var(--text-primary) 6%);
+    }
+}
+
+.qr-url:active {
+    transform: scale(0.98);
+}
+
+.qr-url-text {
+    max-width: 260px;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+    text-align: center;
+    user-select: all;
+}
+
+.qr-url-hint {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--accent);
+}
+
+.qr-url:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.qr-label {
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   Sidebar Navigation — Finder style
+   section headings · blue outline icons · neutral selection
+   ============================================ */
+.sidebar-nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-top: 2px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0 -4px;
+    padding-inline: 4px;
+}
+
+.nav-section + .nav-section {
+    margin-top: 18px;
+}
+
+/* "Favorites" / "Locations"-style heading; chevron appears on hover */
+.nav-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 8px 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    color: var(--sidebar-heading);
+    text-align: left;
+    cursor: default;
+    transition: color 0.2s ease;
+}
+
+.nav-section-header:hover {
+    color: var(--text-secondary);
+}
+
+.nav-section-chevron {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transform: rotate(90deg);
+    transition:
+        opacity 0.18s ease,
+        transform 0.3s var(--ease-ios);
+}
+
+.nav-section:hover .nav-section-chevron,
+.nav-section-header:focus-visible .nav-section-chevron {
+    opacity: 1;
+}
+
+.nav-section.collapsed .nav-section-chevron {
+    transform: rotate(0deg);
+}
+
+/* Collapse via grid rows so the height animates without measuring */
+.nav-section-items {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+        grid-template-rows 0.32s var(--ease-ios),
+        opacity 0.22s ease;
+}
+
+.nav-section.collapsed .nav-section-items {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.nav-section-inner {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-top: 1px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.006em;
+    color: var(--sidebar-label);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+    -webkit-user-drag: none;
+    transition:
+        background 0.15s ease,
+        color 0.2s ease;
+}
+
+.nav-item:hover:not(.active) {
+    background: var(--bg-hover);
+}
+
+.nav-item:active:not(.active) {
+    background: var(--bg-active);
+    transition: background 0.08s ease;
+}
+
+/* Finder keeps the label neutral and just bolds it; the pill is grey, not blue */
+.nav-item.active {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* the sidebar arrives as one plate; its rows don't cascade in (the tab bar intro is the one show) */
+.nav-icon {
+    flex-shrink: 0;
+}
+
+
+/* Sidebar icons: always accent blue outlines, like Finder */
+.sidebar-nav .nav-icon {
+    width: 20px;
+    height: 20px;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+}
+
+.nav-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-nav .nav-indicator {
+    border-radius: 8px;
+    background: var(--sidebar-selection);
+    box-shadow: none;
+    /* macOS selection moves without overshoot; the phone bar keeps its spring */
+    transition:
+        transform 0.3s var(--ease-ios),
+        width 0.3s var(--ease-ios),
+        height 0.3s var(--ease-ios),
+        opacity 0.2s ease,
+        background var(--transition-theme);
+}
+
+/* ============================================
+   Floating Navbar
+   ============================================ */
+.floating-nav {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    height: 64px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 4px;
+    /* the pill is drawn by ::before so the trailing circle can stand apart */
+    background: transparent;
+    transform: translateY(28px) scale(0.96);
+    transform-origin: bottom center;
+    filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* hide: quick, no overshoot */
+    transition:
+        transform 0.35s var(--ease-ios),
+        opacity 0.2s ease,
+        filter 0.3s ease,
+        visibility 0s linear 0.35s;
+}
+
+[data-nav="floating"] .floating-nav {
+    transform: none;
+    opacity: 1;
+    filter: none;
+    visibility: visible;
+    pointer-events: auto;
+    /* show: glides in just after the sidebar leaves. No overshoot here:
+       the split that follows is where the bar gets its one bounce */
+    transition:
+        transform 0.5s var(--ease-out-expo) 0.12s,
+        opacity 0.3s var(--ease-out-expo) 0.12s,
+        filter 0.35s var(--ease-out-expo) 0.12s,
+        visibility 0s linear 0s;
+}
+
+/* first paint: transitions are still off (.preload), so the bar arrives with
+   its own short glide from the edge it lives on, then splits (node.js) */
+.floating-nav.nav-arrive {
+    animation: navArrive 0.5s var(--ease-out-expo) backwards;
+}
+
+@keyframes navArrive {
+    from {
+        opacity: 0;
+        translate: 0 var(--arrive-from, 20px);
+    }
+}
+
+/* the glass pill behind the tabs */
+.floating-nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: calc(64px + 10px);
+    border-radius: 32px;
+    background: var(--bg-float);
+    border: 0.5px solid var(--float-border);
+    box-shadow: var(--float-shadow);
+    backdrop-filter: saturate(180%) blur(30px);
+    -webkit-backdrop-filter: saturate(180%) blur(30px);
+    transition:
+        right 0.55s var(--ease-ios),
+        background var(--transition-theme),
+        box-shadow var(--transition-theme),
+        border-color var(--transition-theme);
+}
+
+/* Load-in: one long pill holds every tab, then อื่นๆ splits off to the right */
+.floating-nav.nav-merged::before {
+    right: 0;
+}
+
+.floating-nav.nav-merge-instant::before,
+.floating-nav.nav-merge-instant .float-circle {
+    transition: none !important;
+}
+
+.float-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    transition:
+        background 0.2s var(--ease-out-expo),
+        color 0.25s var(--ease-out-expo),
+        transform 0.25s var(--ease-out-expo);
+}
+
+.float-item:hover {
+    color: var(--text-primary);
+}
+
+.float-item:hover:not(.active) {
+    background: var(--bg-hover);
+}
+
+.float-item:active {
+    transform: scale(0.95);
+    transition:
+        transform 0.1s ease,
+        background 0.1s ease;
+}
+
+.float-item.active {
+    color: var(--accent);
+}
+
+.float-item .nav-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.float-item.active .nav-icon {
+    stroke: var(--accent);
+}
+
+.float-label {
+    font-size: 13px;
+}
+
+.float-divider {
+    width: 0.5px;
+    height: 20px;
+    background: var(--border-sidebar);
+    margin: 0 4px;
+}
+
+.float-toggle-btn {
+    width: 32px;
+    height: 32px;
+}
+
+.float-toggle-btn .btn-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ---- Sliding selection pill (shared by sidebar + floating nav) ---- */
+.nav-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--ind-w, 0);
+    height: var(--ind-h, 0);
+    transform: translate(var(--ind-x, 0), var(--ind-y, 0)) scale(var(--ind-s, 1));
+    border-radius: var(--radius-sm);
+    background: var(--bg-active-accent);
+    box-shadow:
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.10),
+        inset 0 0 0 0.5px color-mix(in srgb, var(--accent) 18%, transparent);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition:
+        transform 0.5s var(--spring-soft),
+        width 0.5s var(--spring-soft),
+        height 0.5s var(--spring-soft),
+        opacity 0.2s ease,
+        background var(--transition-theme);
+}
+
+.nav-indicator.ready {
+    opacity: 1;
+}
+
+
+.nav-indicator.instant {
+    transition: none;
+}
+
+.floating-nav .nav-indicator {
+    border-radius: var(--radius-pill);
+}
+
+/* Narrow windows run in floating mode only; there is no room to bring the sidebar back */
+@media (max-width: 900px) {
+    #toggleSidebar,
+    .float-divider { display: none; }
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+.content {
+    flex: 1;
+    margin-left: calc(var(--sidebar-width) + var(--sidebar-margin) * 2);
+    padding: 40px 48px;
+    min-height: 100dvh;
+    background: transparent;
+    transition:
+        margin-left 0.6s var(--ease-ios),
+        padding-top 0.6s var(--ease-ios),
+        background var(--transition-theme),
+        color var(--transition-theme);
+}
+
+[data-nav="floating"] .content {
+    margin-left: 0;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    /* switching pages is frequent: keep it to one short fade (motion.md › Providing feedback) */
+    animation: pageEnter 0.2s ease-out backwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.page h1 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    transition: color var(--transition-theme);
+}
+
+.page > p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    transition: color var(--transition-theme);
+}
+
+/* ============================================
+   Reduced motion — keep fades, drop movement
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.15s !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* ============================================
+   Reduce Transparency — opaque surfaces, no blur
+   (liquid-glass.md › Review checklist, Accessibility states)
+   ============================================ */
+@media (prefers-reduced-transparency: reduce) {
+    :root,
+    [data-theme="dark"] {
+        --bg-sidebar: #2b2b2d;
+        --bg-float: #2b2b2d;
+        --modal-bg: #2c2c2e;
+        --glass-bg: #3a3a3c;
+        --glass-bg-hover: #444446;
+        --glass-bg-active: #2c2c2e;
+        --overlay-bg: rgba(0, 0, 0, 0.6);
+    }
+    [data-theme="light"] {
+        --bg-sidebar: #ececee;
+        --bg-float: #f5f5f7;
+        --modal-bg: #ffffff;
+        --glass-bg: #f2f2f7;
+        --glass-bg-hover: #e5e5ea;
+        --glass-bg-active: #d1d1d6;
+        --overlay-bg: rgba(0, 0, 0, 0.35);
+    }
+    .sidebar,
+    .floating-nav::before,
+    .floating-nav .float-circle,
+    .misc-pop,
+    .qr-modal,
+    .qr-backdrop,
+    .share-tip,
+    .chart-tip,
+    .glass-circle-btn,
+    .float-toggle-btn {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    .qr-glare {
+        display: none;
+    }
+}
+
+/* ============================================
+   Increase Contrast — stronger text, edges and selection
+   ============================================ */
+@media (prefers-contrast: more) {
+    :root,
+    [data-theme="dark"] {
+        --text-secondary: #c7c7cc;
+        --sidebar-heading: rgba(255, 255, 255, 0.78);
+        --sidebar-label: #ffffff;
+        --sidebar-selection: rgba(255, 255, 255, 0.22);
+        --border-sidebar: rgba(255, 255, 255, 0.35);
+        --float-border: rgba(255, 255, 255, 0.35);
+        --modal-border: rgba(255, 255, 255, 0.35);
+        --bg-hover: rgba(255, 255, 255, 0.12);
+        --accent: #409cff;
+    }
+    [data-theme="light"] {
+        --text-secondary: #3a3a3c;
+        --sidebar-heading: rgba(0, 0, 0, 0.75);
+        --sidebar-label: #000000;
+        --sidebar-selection: rgba(0, 0, 0, 0.18);
+        --border-sidebar: rgba(0, 0, 0, 0.35);
+        --float-border: rgba(0, 0, 0, 0.35);
+        --modal-border: rgba(0, 0, 0, 0.35);
+        --bg-hover: rgba(0, 0, 0, 0.08);
+        --accent: #0040dd;
+    }
+    .glass-circle-btn,
+    .float-toggle-btn {
+        outline: 1px solid var(--border-sidebar);
+        outline-offset: -1px;
+    }
+    .sidebar,
+    .floating-nav::before,
+    .floating-nav .float-circle,
+    .qr-modal {
+        border-width: 1px;
+    }
+}
+
+/* ============================================
+   Dashboard — gate totals
+   ============================================ */
+.page-header h1 {
+    margin-bottom: 6px;
+}
+
+.page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.meta-sep {
+    color: var(--text-tertiary);
+}
+
+.sample-badge {
+    margin-left: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-active);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.dash-floors {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+/* no entrance cascade: the page fades in once (pageEnter); the numbers count up
+   and the bars grow, which is motion that says something about the data */
+
+/* content layer: plain surfaces, no glass (liquid-glass.md › The two layers) */
+.dash-card {
+    position: relative;
+    padding: 22px 24px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: background var(--transition-theme), border-color var(--transition-theme);
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--text-secondary);
+}
+
+/* the one hero figure on this view */
+.hero-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.hero-unit {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+}
+
+/* thin segmented bar: one whole, three parts, no text on it */
+.share-bar {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+    margin: 20px 0 18px;
+    border-radius: 4px;
+}
+
+.share-seg {
+    height: 100%;
+    min-width: 4px;
+    border-radius: 4px;
+    background: var(--seg-color);
+    transition:
+        flex-grow 0.5s var(--ease-ios),
+        opacity 0.2s ease;
+}
+
+.share-seg[data-key="helmet"]   { --seg-color: var(--status-helmet); }
+.share-seg[data-key="noHelmet"] { --seg-color: var(--status-none); }
+
+/* hovering a row or a segment brings that part forward */
+.share-bar[data-focus] .share-seg {
+    opacity: 0.3;
+}
+.share-bar[data-focus="helmet"]   .share-seg[data-key="helmet"],
+.share-bar[data-focus="noHelmet"] .share-seg[data-key="noHelmet"] {
+    opacity: 1;
+}
+
+.share-tip {
+    position: absolute;
+    z-index: 3;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--modal-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 0.5px solid var(--modal-border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text-primary);
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 10px));
+}
+
+.share-tip strong {
+    font-weight: 600;
+}
+
+.share-tip .tip-value {
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* one row per result; the coloured icon is the legend swatch */
+.result-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.result {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "icon name"
+        "count count"
+        "share share";
+    column-gap: 8px;
+    align-items: center;
+    padding: 12px 12px 10px;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+}
+
+.result:hover {
+    background: var(--bg-hover);
+}
+
+.result-icon {
+    grid-area: icon;
+    display: flex;
+}
+
+.result-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--seg-color);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.result-icon .dot {
+    fill: var(--seg-color);
+}
+
+.result[data-key="helmet"]   { --seg-color: var(--status-helmet); }
+.result[data-key="noHelmet"] { --seg-color: var(--status-none); }
+
+.result-name {
+    grid-area: name;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-count {
+    grid-area: count;
+    margin-top: 8px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.result-share {
+    grid-area: share;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-empty {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.dash-photos {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.photos-side {
+    text-align: right;
+}
+
+.side-figure {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.stat-figure {
+    margin-top: 6px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.stat-caption {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+
+@media (max-width: 640px) {
+    .content {
+        padding: 88px 16px 32px;
+    }
+    .hero-figure {
+        font-size: 40px;
+    }
+    .result-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+    .result {
+        grid-template-columns: auto 1fr auto auto;
+        grid-template-areas: "icon name count share";
+        column-gap: 10px;
+        padding: 10px 8px;
+    }
+    .result-count {
+        margin-top: 0;
+        font-size: 17px;
+    }
+    .result-share {
+        margin-top: 0;
+        min-width: 3.5ch;
+        text-align: right;
+    }
+}
+
+/* ---- Floor 1 · Checks per day ---- */
+.card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.card-summary {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+/* Segmented control — the selected segment is a raised thumb that slides */
+.segmented {
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--seg-track);
+}
+
+.segmented button {
+    position: relative;
+    z-index: 1;
+    min-width: 76px;
+    height: 28px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 7px;
+    background: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: default;
+    transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .segmented button:not([aria-checked="true"]):not([aria-selected="true"]):hover {
+        color: var(--text-primary);
+    }
+}
+
+.segmented button[aria-checked="true"],
+.segmented button[aria-selected="true"] {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.segmented-thumb {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc((100% - 4px) / var(--seg-count, 2));
+    border-radius: 7px;
+    background: var(--seg-thumb);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+    transform: translateX(calc(var(--seg-index, 0) * 100%));
+    transition: transform 0.35s var(--ease-ios);
+}
+
+.chart-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 18px 0 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.chart-legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chart-legend li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--seg-color);
+}
+
+.chart-legend li[data-key="helmet"]   { --seg-color: var(--status-helmet); }
+.chart-legend li[data-key="noHelmet"] { --seg-color: var(--status-none); }
+
+.chart-wrap {
+    position: relative;
+    height: 210px;
+    margin: 0 -4px;
+}
+
+.chart-svg {
+    touch-action: pan-y; /* vertical swipes scroll the page; horizontal drags scrub the days */
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    border-radius: 8px;
+}
+
+.chart-svg:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 4px;
+}
+
+.chart-grid line {
+    stroke: var(--chart-grid);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+}
+
+.chart-grid line.baseline {
+    stroke: var(--chart-axis);
+}
+
+.chart-axis text {
+    font-size: 11px;
+    fill: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-col .seg-helmet   { fill: var(--status-helmet); }
+.chart-col .seg-noHelmet { fill: var(--status-none); }
+
+.chart-col .bars {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: opacity 0.2s ease;
+}
+
+.chart-col .hit {
+    fill: transparent;
+}
+
+.chart-col .hover-wash {
+    fill: var(--bg-hover);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.chart-svg[data-active] .chart-col .bars { opacity: 0.4; }
+.chart-svg[data-active] .chart-col.is-active .bars { opacity: 1; }
+.chart-col.is-active .hover-wash { opacity: 1; }
+
+/* bars grow from the baseline on entrance and when the range changes */
+.chart-svg.growing .chart-col .bars {
+    animation: barGrow 0.5s var(--ease-ios) backwards;
+
+    animation-delay: calc(var(--i, 0) * var(--bar-stagger, 18ms));
+}
+
+@keyframes barGrow {
+    from { transform: scaleY(0); }
+}
+
+.chart-tip {
+    position: absolute;
+    z-index: 3;
+    min-width: 168px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--modal-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 0.5px solid var(--modal-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: left 0.12s ease-out, top 0.12s ease-out;
+}
+
+.chart-tip .tip-date {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.chart-tip .tip-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+}
+
+.chart-tip .tip-row::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--seg-color);
+}
+
+.chart-tip .tip-row b {
+    margin-left: auto;
+    padding-left: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-tip .tip-total {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 0.5px solid var(--modal-border);
+    display: flex;
+    color: var(--text-secondary);
+}
+
+.chart-tip .tip-total b {
+    margin-left: auto;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.hint-touch { display: none; }
+
+@media (hover: none) {
+    .hint-pointer { display: none; }
+    .hint-touch { display: inline; }
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 640px) {
+    .chart-wrap { height: 170px; }
+    .segmented button { min-width: 64px; }
+    .photos-side { text-align: left; }
+}
+
+/* ============================================
+   Thai script
+   Thai has no capitals and stacks vowels and tone marks above and below
+   the line, so it needs neutral tracking and a little more leading.
+   Figures (numbers) keep their tight display tracking.
+   ============================================ */
+:lang(th) .page h1,
+:lang(th) .sidebar-title,
+:lang(th) .card-title,
+:lang(th) .card-summary,
+:lang(th) .nav-item,
+:lang(th) .nav-section-header,
+:lang(th) .float-item,
+:lang(th) .result-name,
+:lang(th) .segmented button,
+:lang(th) .qr-title {
+    letter-spacing: 0;
+}
+
+:lang(th) .page h1 {
+    line-height: 1.4; /* stacked marks (ตั้ง, ที่) need the room at 34px */
+}
+
+:lang(th) .page > p,
+:lang(th) .page-meta,
+:lang(th) .dash-empty {
+    line-height: 1.65;
+}
+
+:lang(th) .nav-item,
+:lang(th) .float-item,
+:lang(th) .card-summary,
+:lang(th) .sidebar-title,
+:lang(th) .result-name {
+    line-height: 1.45;
+}
+
+:lang(th) .nav-section-header {
+    font-size: 12.5px;
+}
+
+/* ============================================
+   Settings
+   ============================================ */
+.settings-card {
+    max-width: 720px;
+    margin-top: 24px;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+}
+
+.setting-text {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.setting-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.setting-desc {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+#appearanceControl button {
+    min-width: 84px;
+}
+
+/* ============================================
+   Touch screens: no sticky hover after a tap
+   ============================================ */
+@media (hover: none) {
+    .glass-circle-btn:hover,
+    .float-toggle-btn:hover {
+        transform: none;
+        background-color: var(--glass-bg);
+        color: var(--text-secondary);
+    }
+    .sidebar-tool-btn:hover,
+    .nav-item:hover:not(.active),
+    .float-item:hover:not(.active),
+    .result:hover {
+        background: transparent;
+    }
+    .float-item:hover { color: var(--text-secondary); }
+    .float-item.active:hover { color: var(--accent); }
+    .nav-item:hover .nav-icon,
+    .float-item:hover .nav-icon {
+        transform: none;
+    }
+}
+
+/* ============================================
+   Tab bar — bottom, Apple Music style, at every width:
+   the tabs share one glass pill; อื่นๆ sits apart as a circle on the right
+   (tab-bars.md › Phone: "A tab bar floats above content at the bottom of the screen")
+   ============================================ */
+.floating-nav .float-item {
+    flex: 0 0 76px;
+    min-width: 0;
+    height: 56px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 2px;
+    border-radius: 28px;
+    color: var(--text-secondary);
+}
+
+.floating-nav .float-item .nav-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.floating-nav .float-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45; /* overflow is hidden: room for Thai marks above and below */
+}
+
+.floating-nav .float-item.active {
+    color: var(--accent);
+}
+
+.floating-nav .nav-indicator {
+    border-radius: 28px;
+}
+
+/* the separate trailing circle: the sidebar button on wide windows,
+   อื่นๆ where there is no sidebar to bring back (node.js assigns .float-circle) */
+.floating-nav .float-circle {
+    flex: 0 0 64px;
+    width: 64px;
+    min-width: 64px;
+    height: 64px;
+    aspect-ratio: 1;
+    margin: -4px -4px -4px 14px; /* 10px gap after the pill (+4px pill padding) */
+    padding: 0;
+    border-radius: 50%;
+    background: var(--bg-float);
+    border: 0.5px solid var(--float-border);
+    box-shadow: var(--float-shadow);
+    color: var(--text-secondary);
+    backdrop-filter: saturate(180%) blur(30px);
+    -webkit-backdrop-filter: saturate(180%) blur(30px);
+    transition:
+        transform 0.55s var(--ease-ios),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.25s var(--ease-out-expo);
+}
+
+.floating-nav .float-toggle-btn.float-circle:hover {
+    background-color: var(--bg-float);
+    color: var(--text-primary);
+}
+
+.floating-nav .float-circle:active {
+    transform: scale(0.94);
+    box-shadow: var(--float-shadow);
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+/* still inside the long pill: no circle of its own, tucked in a little */
+.floating-nav.nav-merged .float-circle {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transform: translateX(-10px);
+}
+
+.floating-nav .float-circle .nav-icon,
+.floating-nav .float-circle .btn-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.floating-nav .float-circle .float-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.floating-nav .float-item.float-circle.active {
+    background:
+        linear-gradient(var(--bg-active-accent), var(--bg-active-accent)),
+        var(--bg-float);
+}
+
+/* the split: as the gap opens the two pieces recoil apart once and settle —
+   the pill to the left, the circle to the right. The gap itself opens on a
+   plain ease (no overshoot), so this is the only bounce in the sequence. */
+.floating-nav.nav-splitting::before,
+.floating-nav.nav-splitting .float-item:not(.float-circle),
+.floating-nav.nav-splitting .nav-indicator {
+    animation: barBounceLeft 0.7s linear;
+}
+
+.floating-nav.nav-splitting .float-circle {
+    animation: barBounceRight 0.7s linear;
+}
+
+/* a damped push: out on ease-out, back past rest on ease-in-out, settle */
+@keyframes barBounceLeft {
+    0%   { translate: 0 0;     animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    32%  { translate: -7px 0;  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    66%  { translate: 2px 0;   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    100% { translate: 0 0; }
+}
+
+@keyframes barBounceRight {
+    0%   { translate: 0 0;     animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    32%  { translate: 7px 0;   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    66%  { translate: -2px 0;  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    100% { translate: 0 0; }
+}
+
+/* press and slide (phone): the selection lifts and follows the finger */
+
+.floating-nav.nav-dragging .nav-indicator {
+    --ind-s: 1.08;
+    transition:
+        transform 0.14s var(--ease-out-expo),
+        width 0.2s var(--ease-out-expo),
+        height 0.2s var(--ease-out-expo),
+        opacity 0.2s ease;
+}
+
+.floating-nav.nav-dragging .float-item {
+    transition: color 0.15s ease;
+}
+
+.floating-nav.nav-dragging .float-item.active:not(.drag-over) {
+    color: var(--text-secondary);
+}
+
+.floating-nav .float-item.drag-over {
+    color: var(--accent);
+}
+
+/* the sliding pill only serves the tabs inside the bar */
+.floating-nav:has(.float-circle.active) .nav-indicator {
+    opacity: 0;
+}
+
+/* Desktop: the bar floats at the top, under the window edge */
+@media (min-width: 641px) {
+    .floating-nav {
+        top: 16px;
+        bottom: auto;
+        transform: translateY(-28px) scale(0.96);
+        transform-origin: top center;
+        --arrive-from: -20px;
+    }
+
+    [data-nav="floating"] .content {
+        padding-top: 104px;
+        padding-bottom: 40px;
+    }
+}
+
+/* Phone: the bar spans the width and the tabs share it */
+@media (max-width: 640px) {
+    .floating-nav {
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .floating-nav {
+        touch-action: none;
+    }
+
+    .floating-nav .float-item:not(.float-circle) {
+        flex: 1 1 0;
+    }
+
+    .floating-nav .float-label {
+        font-size: 10.5px;
+        line-height: 1.45;
+    }
+
+    [data-nav="floating"] .content {
+        padding-top: calc(24px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    }
+
+}
+
+/* ============================================
+   Floating nav: the อื่นๆ button morphs into a small card next to it
+   (appearance switch · share QR · the อื่นๆ page). node.js places it
+   above the button when the bar is at the bottom, below it when at the top.
+   ============================================ */
+.misc-close-icon {
+    display: none;
+}
+
+.floating-nav .float-item[data-page="misc"] .misc-close-icon {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-ios);
+}
+
+.floating-nav .float-item.float-circle[data-page="misc"] .misc-close-icon {
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+}
+
+.floating-nav .float-item[data-page="misc"] .nav-icon:first-child {
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-ios);
+}
+
+.floating-nav .float-item[data-page="misc"].pop-open .nav-icon:first-child {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+.floating-nav .float-item[data-page="misc"].pop-open .misc-close-icon {
+    opacity: 1;
+    transform: none;
+}
+
+.misc-pop-catcher {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+}
+
+.misc-pop {
+    position: fixed;
+    z-index: 210;
+    width: min(300px, calc(100vw - 24px));
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--bg-float);
+    border: 0.5px solid var(--float-border);
+    box-shadow: var(--float-shadow);
+    backdrop-filter: saturate(180%) blur(30px);
+    -webkit-backdrop-filter: saturate(180%) blur(30px);
+}
+
+.misc-pop[hidden],
+.misc-pop-catcher[hidden] {
+    display: none !important;
+}
+
+.misc-pop-inner {
+    width: min(300px, calc(100vw - 24px));
+    padding: 16px;
+    transition: opacity 0.2s ease-out;
+}
+
+.misc-pop.content-hidden .misc-pop-inner {
+    opacity: 0;
+}
+
+.misc-pop-title {
+    margin: 0 4px 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.misc-pop-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 0 14px;
+    margin-bottom: 6px;
+    border-bottom: 0.5px solid var(--border-sidebar);
+}
+
+.misc-pop-label {
+    margin: 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.misc-pop-seg {
+    display: grid;
+    width: 100%;
+}
+
+.misc-pop-seg button {
+    min-width: 0;
+    height: 34px;
+    padding: 0 6px;
+}
+
+.misc-pop-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.misc-pop-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 12px;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: left;
+    cursor: default;
+    transition: background 0.15s ease, transform 0.15s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+    .misc-pop-row:hover {
+        background: var(--bg-hover);
+    }
+}
+
+.misc-pop-row:active {
+    background: var(--bg-active);
+    transform: scale(0.98);
+    transition: background 0.08s ease, transform 0.08s ease;
+}
+
+.misc-pop-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.misc-pop-row span {
+    flex: 1;
+}
+
+.misc-pop-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.misc-pop-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--text-tertiary);
+    opacity: 0.6;
+}
+
+/* ============================================
+   Progressive blur — content blurs more the closer it gets to the top edge.
+   Five stacked backdrop blurs (1→16px), each masked to its own band,
+   plus a soft fade of the page colour so text under the bar stays quiet.
+   ============================================ */
+.top-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    z-index: 90; /* over content, under the sidebar (100) and the nav (200) */
+    pointer-events: none;
+    transition: height 0.6s var(--ease-ios);
+}
+
+[data-nav="floating"] .top-blur {
+    height: 104px; /* covers the floating bar at the top */
+}
+
+.top-blur::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        color-mix(in srgb, var(--bg-content) 72%, transparent) 0%,
+        color-mix(in srgb, var(--bg-content) 30%, transparent) 45%,
+        transparent 100%);
+    transition: background var(--transition-theme);
+}
+
+.top-blur i {
+    position: absolute;
+    inset: 0;
+}
+
+.top-blur i:nth-child(1) {
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    mask: linear-gradient(to top, transparent 0%, #000 15%, #000 35%, transparent 50%);
+    -webkit-mask: linear-gradient(to top, transparent 0%, #000 15%, #000 35%, transparent 50%);
+}
+
+.top-blur i:nth-child(2) {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    mask: linear-gradient(to top, transparent 15%, #000 35%, #000 50%, transparent 65%);
+    -webkit-mask: linear-gradient(to top, transparent 15%, #000 35%, #000 50%, transparent 65%);
+}
+
+.top-blur i:nth-child(3) {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    mask: linear-gradient(to top, transparent 35%, #000 50%, #000 65%, transparent 80%);
+    -webkit-mask: linear-gradient(to top, transparent 35%, #000 50%, #000 65%, transparent 80%);
+}
+
+.top-blur i:nth-child(4) {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask: linear-gradient(to top, transparent 50%, #000 65%, #000 80%, transparent 95%);
+    -webkit-mask: linear-gradient(to top, transparent 50%, #000 65%, #000 80%, transparent 95%);
+}
+
+.top-blur i:nth-child(5) {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    mask: linear-gradient(to top, transparent 65%, #000 80%);
+    -webkit-mask: linear-gradient(to top, transparent 65%, #000 80%);
+}
+
+/* phones: the bar is at the bottom, so only the status-bar edge needs softening */
+@media (max-width: 640px) {
+    [data-nav="floating"] .top-blur {
+        height: calc(44px + env(safe-area-inset-top, 0px));
+    }
+}
+
+/* Reduce Transparency: no blur, just the colour fade */
+@media (prefers-reduced-transparency: reduce) {
+    .top-blur i {
+        display: none;
+    }
+    .top-blur::after {
+        background: linear-gradient(to bottom, var(--bg-content) 0%, var(--bg-content) 35%, transparent 100%);
+    }
+}
+
+/* ============================================
+   ภาพสด — live camera card: where it is, the feed, and the trigger line
+   ============================================ */
+.cam-card {
+    max-width: 1080px; /* keeps the 16:9 feed shorter than the window on wide screens */
+    margin-top: 28px;
+    padding: 18px 18px 20px;
+}
+
+.cam-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 4px 14px;
+}
+
+.cam-where {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.cam-where-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg-active-accent);
+    color: var(--accent);
+}
+
+.cam-pin {
+    width: 22px;
+    height: 22px;
+}
+
+.cam-where-text {
+    min-width: 0;
+}
+
+.cam-name {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45; /* overflow is hidden: room for Thai marks */
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cam-name-input {
+    width: min(260px, 100%);
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--card-bg);
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming into the field */
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.cam-sub {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.cam-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-active);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.cam-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-unsure);
+}
+
+.cam-status[data-state="live"] {
+    background: color-mix(in srgb, var(--status-none) 14%, transparent);
+    color: var(--status-none);
+}
+
+.cam-status[data-state="live"] .cam-dot {
+    background: var(--status-none);
+    animation: camPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes camPulse {
+    50% { opacity: 0.35; }
+}
+
+/* the feed: always 16:9, dark like a monitor in either theme */
+.cam-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #111113;
+    isolation: isolate;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.cam-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cam-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    background: #111113;
+}
+
+.cam-empty svg {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+
+.cam-empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.cam-empty-desc {
+    font-size: 13px;
+}
+
+/* location tag burned into the corner, like a CCTV overlay */
+.cam-chip {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: calc(100% - 20px);
+    height: 26px;
+    padding: 0 10px 0 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cam-chip-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* counting line — purple like the control centre's; not a result colour */
+.cam-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.cam-line line {
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+}
+
+.cam-line-glow {
+    stroke: rgba(0, 0, 0, 0.45);
+    stroke-width: 6;
+}
+
+.cam-line-path {
+    stroke: var(--count-line);
+    stroke-width: 3;
+    stroke-dasharray: 10 7;
+}
+
+.cam-line-hit {
+    stroke: transparent;
+    stroke-width: 28;
+}
+
+.cam-line-label {
+    position: absolute;
+    z-index: 2;
+    left: var(--mid-x, 50%);
+    top: var(--mid-y, 65%);
+    transform: translate(-50%, calc(-100% - 10px));
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--count-line);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.cam-handle {
+    position: absolute;
+    z-index: 3;
+    left: var(--x);
+    top: var(--y);
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4);
+    transition: opacity 0.2s ease, transform 0.3s var(--spring-soft);
+}
+
+/* the visible knob; the 44px button around it is the touch target */
+.cam-handle::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border-radius: 50%;
+    background: var(--count-line);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s var(--spring-soft);
+}
+
+.cam-handle:focus-visible {
+    outline: none;
+}
+
+.cam-handle:focus-visible::before {
+    box-shadow: 0 0 0 3px var(--accent), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.cam-handle.dragging {
+    cursor: grabbing;
+}
+
+.cam-handle.dragging::before {
+    transform: scale(1.25);
+}
+
+/* edit mode: handles appear, the line can be grabbed and moved */
+.cam-card.editing .cam-handle {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+.cam-card.editing .cam-line-hit {
+    pointer-events: stroke;
+    cursor: move;
+    touch-action: none;
+}
+
+.cam-card.editing .cam-line-path {
+    stroke-dasharray: none;
+}
+
+.cam-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+    margin: 14px 4px 0;
+}
+
+.cam-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 1 280px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.cam-hint b {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cam-hint .sample-badge {
+    display: inline-block;
+    margin-left: 2px;
+}
+
+.cam-hint-swatch {
+    flex-shrink: 0;
+    width: 18px;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 2px;
+    background: var(--count-line);
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+
+.cam-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.cam-btn {
+    height: 34px;
+    padding: 0 16px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--seg-track);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: default;
+    transition: background 0.15s ease, transform 0.2s var(--ease-out-expo), opacity 0.15s ease;
+}
+
+.cam-btn:active:not(:disabled) {
+    transform: scale(0.96);
+    transition: background 0.08s ease, transform 0.08s ease;
+}
+
+.cam-btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* hover: the fill deepens a touch (same idea in both themes, no glow) */
+@media (hover: hover) {
+    .cam-btn:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--seg-track), var(--text-primary) 7%);
+    }
+    .cam-btn-primary:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--accent), #000 10%);
+    }
+}
+
+.cam-btn:disabled {
+    opacity: 0.4;
+}
+
+.cam-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .cam-card {
+        margin-top: 20px;
+        padding: 14px 12px 16px;
+    }
+    .cam-stage {
+        border-radius: 12px;
+    }
+}
+
+/* ============================================
+   Dashboard floor 0 — system status + today at a glance
+   (one wording with Settings, from helmetSystem.view())
+   ============================================ */
+:root {
+    --count-line: #bf5af2;      /* the control centre's purple counting line */
+    --status-paused: #ff9f0a;
+}
+
+[data-theme="light"] {
+    --status-paused: #c26a00;   /* darker orange keeps 4.5:1 on white */
+}
+
+/* generic status dot — coloured by the nearest [data-state] */
+.status-light {
+    position: relative;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+}
+
+[data-state="running"] .status-light { background: var(--status-helmet); }
+[data-state="waiting"] .status-light { background: var(--accent); }
+[data-state="paused"]  .status-light { background: var(--status-paused); }
+[data-state="lost"]    .status-light { background: var(--status-none); }
+
+/* a soft ring breathes out while the AI is working */
+[data-state="running"] .status-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: statusBreathe 2.4s ease-out infinite;
+}
+
+@keyframes statusBreathe {
+    from { transform: scale(1); opacity: 0.55; }
+    to   { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-state="running"] .status-light::after { display: none; }
+}
+
+.dash-status {
+    padding: 18px 20px 20px;
+}
+
+.status-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.status-main .status-light {
+    width: 12px;
+    height: 12px;
+    margin: 0 2px;
+}
+
+.status-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.status-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-primary);
+}
+
+[data-state="paused"] .status-title { color: var(--status-paused); }
+[data-state="lost"]   .status-title { color: var(--status-none); }
+
+.status-desc {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.status-action {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 18px;
+}
+
+.today-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.today-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--seg-track);
+    text-align: left;
+}
+
+.today-label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.today-value {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.today-unit {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+}
+
+.today-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.today-stat[data-key="helmet"] .today-value > span:first-child { color: var(--status-helmet); }
+
+/* the no-helmet tile is the way into the evidence photos */
+.today-link {
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    background: color-mix(in srgb, var(--status-none) 10%, var(--seg-track));
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.today-link .today-value > span:first-child { color: var(--status-none); }
+
+.today-link .today-note {
+    font-weight: 600;
+    color: var(--status-none);
+}
+
+.today-link svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    transition: transform 0.2s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+    .today-link:hover {
+        background: color-mix(in srgb, var(--status-none) 16%, var(--seg-track));
+    }
+    .today-link:hover svg {
+        transform: translateX(2px);
+    }
+}
+
+.today-link:active {
+    transform: scale(0.98);
+    transition: background 0.08s ease, transform 0.08s ease;
+}
+
+.today-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.hero-sub {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+    .dash-status {
+        padding: 16px;
+    }
+    .status-main {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+    }
+    .status-action {
+        width: 100%;
+    }
+    .today-row {
+        gap: 8px;
+    }
+    .today-stat {
+        padding: 10px;
+    }
+    .today-value {
+        font-size: 22px;
+    }
+    .today-label,
+    .today-note {
+        font-size: 11px;
+    }
+    /* three narrow tiles: let a long Thai label or note take a second line
+       instead of cutting off a number or a word */
+    .today-label,
+    .today-note {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.35;
+    }
+    .today-note {
+        display: block;
+    }
+    .today-note svg {
+        display: inline-block;
+        vertical-align: -2px;
+    }
+    /* …and keep the three figures on one line across the tiles when a label wraps */
+    @supports (grid-template-rows: subgrid) {
+        .today-stat {
+            display: grid;
+            grid-row: span 3;
+            grid-template-rows: subgrid;
+            row-gap: 2px;
+            align-content: start;
+        }
+        .today-value {
+            align-self: end;
+        }
+        .today-note {
+            align-self: start;
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .today-row {
+        grid-template-columns: 1fr;
+    }
+    .today-stat {
+        display: grid;
+        grid-row: auto;
+        grid-template-rows: none;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        column-gap: 10px;
+    }
+    .today-value,
+    .today-note {
+        align-self: auto;
+    }
+    .today-note {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================
+   Reusable iOS-style switch (a checkbox, so it stays a real form control)
+   ============================================ */
+.switch-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 26px;
+    margin: 0;
+    border-radius: 13px;
+    background: var(--seg-track);
+    box-shadow: inset 0 0 0 1px var(--border-sidebar);
+    cursor: pointer;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s var(--spring-soft);
+}
+
+.switch:checked {
+    background: var(--accent);
+    box-shadow: none;
+}
+
+.switch:checked::before {
+    transform: translateX(18px);
+}
+
+.switch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.switch:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* live view pill while the camera link is coming back */
+.cam-status[data-state="reconnecting"] {
+    background: color-mix(in srgb, var(--status-paused) 16%, transparent);
+    color: var(--status-paused);
+}
+
+.cam-status[data-state="reconnecting"] .cam-dot {
+    background: var(--status-paused);
+    animation: camPulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cam-status .cam-dot { animation: none !important; }
+}
+
+/* the switch sits between the hint and the buttons in the camera footer */
+.cam-foot .switch-row {
+    flex: 0 0 auto;
+}
+
+/* ============================================
+   Permissions (access.js): nothing shows until the server has said who is here,
+   then each part marked data-needs="…" shows only with that permission.
+   The server refuses the data itself; this only keeps the screen honest.
+   ============================================ */
+html.auth-pending body > :not(.access-block) {
+    visibility: hidden;
+}
+
+html:not(.can-dashboard) [data-needs~="dashboard"],
+html:not(.can-view) [data-needs~="view"],
+html:not(.can-history) [data-needs~="history"],
+html:not(.can-config) [data-needs~="config"],
+html:not(.can-users) [data-needs~="users"],
+html:not(.can-developer) [data-needs~="developer"] {
+    display: none !important;
+}
+
+.access-block {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    background: var(--bg-content);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.access-block img {
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+
+.access-block h1 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.access-block p {
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.access-btn {
+    margin-top: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ============================================
+   ภาพสด: main camera and the rear plate camera together
+   one column; side by side once the page is wide enough
+   ============================================ */
+#page-view {
+    container-type: inline-size; /* no fixed-position children on this page */
+}
+
+.cam-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+.cam-grid > .cam-card {
+    margin-top: 0;
+}
+
+@container (min-width: 960px) {
+    .cam-grid:has(> .plate-cam-card:not([hidden])) {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    .cam-grid:has(> .plate-cam-card:not([hidden])) > .cam-card {
+        max-width: none;
+    }
+}
+
+/* rear camera: the plate tag's yellow, tinted the same way as the blue pin tile */
+.plate-icon {
+    --plate-ink: #ffd60a;
+    background: color-mix(in srgb, #ffd60a 16%, transparent);
+    color: var(--plate-ink);
+}
+
+[data-theme="light"] .plate-icon {
+    --plate-ink: #946c00; /* yellow reads as mustard on white; 4.6:1 */
+    background: color-mix(in srgb, #ffcc00 22%, transparent);
+}
+
+
+.plate-cam-roi {
+    position: absolute;
+    z-index: 2;
+    border: 2px solid #ffd60a;
+    border-radius: 4px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+.plate-cam-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 4px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.plate-cam-swatch {
+    flex-shrink: 0;
+    width: 14px;
+    height: 10px;
+    border: 2px solid #ffd60a;
+    border-radius: 2px;
+}
+
+/* ============================================
+   Skeleton loading
+   Until the server's first answer, live values show as soft placeholders in the
+   shape of what's coming (labels stay readable). Each group lifts on its own:
+   html.skel-status (status card) · html.skel-dash (numbers, chart) · html.skel-ev (photos).
+   api.js removes the classes; a gentle pulse, no shimmer, still under reduced motion.
+   ============================================ */
+:root,
+[data-theme="dark"] { --skel: rgba(255, 255, 255, 0.09); }
+[data-theme="light"] { --skel: rgba(0, 0, 0, 0.07); }
+
+@keyframes skelPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+/* text-shaped placeholders: the element keeps its size, its content is hidden */
+html.skel-status :is(#statusTitle, #statusDesc, #statusAction),
+html.skel-dash :is(.today-value, #todayRiders, #todayHelmetPct, #dashUpdated, #trendSummary,
+    .hero-figure, #vehiclesTotal, #photosTotal, #photosPerPerson, #resultList .result-count),
+html.skel-ev #evSummary {
+    width: fit-content;
+    max-width: 100%;
+    min-width: 3.5em;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    background-color: var(--skel) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 6px;
+    user-select: none;
+    pointer-events: none;
+    animation: skelPulse 1.6s ease-in-out infinite;
+}
+
+html.skel-status :is(#statusTitle, #statusDesc, #statusAction) *,
+html.skel-dash :is(.today-value, .hero-figure) *,
+html.skel-ev #evSummary * {
+    visibility: hidden;
+}
+
+html.skel-status #statusAction { min-width: 7em; }
+
+/* the light stays a quiet grey until the real state is known */
+html.skel-status .dash-status .status-light {
+    background: var(--skel) !important;
+    animation: skelPulse 1.6s ease-in-out infinite;
+}
+html.skel-status .dash-status .status-light::after { display: none; }
+
+/* nothing labelled "sample" while we're simply waiting */
+html.skel-dash #dashSample,
+html.skel-ev #evSample,
+html.skel-ev .ev-count,
+html.skel-dash #shareBar { visibility: hidden; }
+
+/* chart: seven quiet bars in place of the plot */
+.chart-skel { display: none; }
+
+html.skel-dash .chart-skel {
+    position: absolute;
+    inset: 8px 8px 24px 38px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+}
+
+html.skel-dash .chart-skel i {
+    width: min(28px, 9%);
+    height: calc(var(--h) * 100%);
+    border-radius: 4px 4px 2px 2px;
+    background: var(--skel);
+    animation: skelPulse 1.6s ease-in-out infinite;
+}
+
+html.skel-dash #trendSvg { visibility: hidden; }
+
+/* evidence: a day heading and a grid of card shapes */
+.ev-skel { display: none; }
+
+html.skel-ev :is(#evGroups, #evEmpty, .ev-more-wrap) { display: none !important; }
+
+html.skel-ev .ev-skel {
+    display: block;
+    margin-top: 8px;
+    animation: skelPulse 1.6s ease-in-out infinite;
+}
+
+.ev-skel-day {
+    display: block;
+    width: 96px;
+    height: 20px;
+    margin: 0 4px 12px;
+    border-radius: 6px;
+    background: var(--skel);
+}
+
+.ev-skel-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+.ev-skel-grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 14px;
+    border: 0.5px solid var(--card-border);
+    border-radius: var(--radius-md, 14px);
+    background: var(--card-bg);
+    overflow: hidden;
+}
+
+.ev-skel-thumb {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 4px;
+    background: var(--skel);
+}
+
+.ev-skel-line {
+    height: 12px;
+    margin: 0 12px;
+    width: 55%;
+    border-radius: 4px;
+    background: var(--skel);
+}
+
+.ev-skel-line.is-short { width: 35%; }
+
+@media (max-width: 640px) {
+    .ev-skel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+}
+
+/* the camera frame before its first picture: a calm pulse instead of "no signal" */
+.cam-stage.is-waiting .cam-empty { visibility: hidden; }
+.cam-stage.is-waiting { animation: skelPulse 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    html.skel-status :is(#statusTitle, #statusDesc, #statusAction, .dash-status .status-light),
+    html.skel-dash :is(.today-value, #todayRiders, #todayHelmetPct, #dashUpdated, #trendSummary,
+        .hero-figure, #vehiclesTotal, #photosTotal, #photosPerPerson, #resultList .result-count, .chart-skel i),
+    html.skel-ev :is(#evSummary, .ev-skel),
+    .cam-stage.is-waiting { animation: none !important; }
+}
+
+/* camera badge while the first picture is on its way */
+.cam-status[data-state="loading"] .cam-dot {
+    animation: skelPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cam-status[data-state="loading"] .cam-dot { animation: none; }
+}

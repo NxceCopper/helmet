@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark" class="skel-status skel-dash skel-ev">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ระบบตรวจจับหมวกกันน็อค หน้าประตูโรงเรียน</title>
+    <!-- School emblem as the site icon (generated from favicons/chaiwitlogo.png) -->
+    <link rel="icon" href="favicons/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="favicons/favicon-32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="favicons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="favicons/apple-touch-icon.png">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#1e1e1e">
+    <!-- Apply saved theme + nav mode before first paint (no flash) -->
+    <script src="theme.js"></script>
+    <script src="access.js"></script>
+    <!-- Thai UI font: Anuphan (Cadson Demak) — used where the Apple system font isn't available -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="evidence.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="access-block" id="accessBlock" hidden>
+        <img src="favicons/icon-192.png" alt="" width="64" height="64">
+        <h1 id="accessTitle">กำลังตรวจสอบสิทธิ์…</h1>
+        <p id="accessText"></p>
+        <a class="access-btn" id="accessAction" href="login.html" hidden>เข้าสู่ระบบ</a>
+    </div>
+    <div class="app">
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <img class="sidebar-logo" src="favicons/icon-192.png" alt="" width="34" height="34">
+                    <span class="sidebar-title">ระบบตรวจหมวกกันน็อค</span>
+                </div>
+                <div class="header-actions">
+                    <button class="sidebar-tool-btn" id="qrBtn" title="แสดงคิวอาร์โค้ด" aria-label="แสดงคิวอาร์โค้ด">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="15" y="15" width="5" height="5" rx="0.5"/>
+                            <line x1="15" y1="12" x2="15" y2="14"/>
+                            <line x1="12" y1="15" x2="14" y2="15"/>
+                        </svg>
+                    </button>
+                    <button class="sidebar-tool-btn" id="themeToggle" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">
+                        <svg class="btn-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2"/><path d="M12 20v2"/>
+                            <path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/>
+                            <path d="M2 12h2"/><path d="M20 12h2"/>
+                            <path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <svg class="btn-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    <button class="sidebar-tool-btn" id="toggleNav" title="ซ่อนแถบด้านข้าง" aria-label="ซ่อนแถบด้านข้าง" aria-keyshortcuts="Control+Meta+S Control+Alt+S">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <line x1="9" y1="3" x2="9" y2="21"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="เมนูหลัก">
+                <div class="nav-section" data-section="monitor">
+                    <button class="nav-section-header" type="button" aria-expanded="true" aria-controls="section-monitor">
+                        <span>การตรวจสอบ</span>
+                        <svg class="nav-section-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 2.5 8 6 4.5 9.5"/></svg>
+                    </button>
+                    <div class="nav-section-items" id="section-monitor">
+                        <div class="nav-section-inner">
+                            <a href="#" style="--i: 0" class="nav-item active" data-page="dashboard" data-needs="dashboard">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                                </svg>
+                                <span class="nav-label">แดชบอร์ด</span>
+                            </a>
+                            <a href="#" style="--i: 1" class="nav-item" data-page="view" data-needs="view">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <span class="nav-label">ภาพสด</span>
+                            </a>
+                            <a href="#" style="--i: 2" class="nav-item" data-page="log" data-needs="history">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="8" y1="13" x2="16" y2="13"/>
+                                    <line x1="8" y1="17" x2="16" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                <span class="nav-label">บันทึก</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-section" data-section="system">
+                    <button class="nav-section-header" type="button" aria-expanded="true" aria-controls="section-system">
+                        <span>ระบบ</span>
+                        <svg class="nav-section-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 2.5 8 6 4.5 9.5"/></svg>
+                    </button>
+                    <div class="nav-section-items" id="section-system">
+                        <div class="nav-section-inner">
+                            <a href="#" style="--i: 3" class="nav-item" data-page="settings">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                <span class="nav-label">ตั้งค่า</span>
+                            </a>
+                            <a href="#" style="--i: 4" class="nav-item" data-page="misc">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <circle cx="8" cy="12" r="0.6" fill="currentColor"/>
+                                    <circle cx="12" cy="12" r="0.6" fill="currentColor"/>
+                                    <circle cx="16" cy="12" r="0.6" fill="currentColor"/>
+                                </svg>
+                                <span class="nav-label">อื่นๆ</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <span class="nav-indicator" aria-hidden="true"></span>
+            </nav>
+        </aside>
+
+
+        <!-- ===== QR Overlay ===== -->
+        <div class="qr-overlay" id="qrOverlay" aria-hidden="true">
+            <div class="qr-backdrop" id="qrBackdrop"></div>
+            <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+                <!-- Button icon carried into the morph, fades out as the card grows -->
+                <svg class="qr-morph-icon" id="qrMorphIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="15" y="15" width="5" height="5" rx="0.5"/>
+                    <line x1="15" y1="12" x2="15" y2="14"/>
+                    <line x1="12" y1="15" x2="14" y2="15"/>
+                </svg>
+                <div class="qr-glare" aria-hidden="true"></div>
+                <div class="qr-inner" id="qrInner">
+                <div class="qr-header">
+                    <span class="qr-title" id="qrTitle">คิวอาร์โค้ด</span>
+                    <button class="glass-circle-btn qr-close-btn" id="qrClose" title="ปิด" aria-label="ปิด">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="qr-body">
+                    <div class="segmented qr-tabs" role="tablist" aria-label="เปิดจากที่ไหน" id="qrTabs" style="--seg-count: 2">
+                        <button type="button" role="tab" aria-selected="true" data-target="local" id="qrTabLocal">Wi-Fi โรงเรียน</button>
+                        <button type="button" role="tab" aria-selected="false" data-target="public" id="qrTabPublic" tabindex="-1">จากที่อื่น</button>
+                        <span class="segmented-thumb" aria-hidden="true"></span>
+                    </div>
+                    <div class="qr-code" id="qrCode" role="img" aria-label="คิวอาร์โค้ด"></div>
+                    <p class="qr-label" id="qrLabel">สแกนเพื่อเชื่อมต่อ</p>
+                    <button type="button" class="qr-url" id="qrUrl" hidden>
+                        <span class="qr-url-text" id="qrUrlText"></span>
+                        <span class="qr-url-hint" id="qrUrlHint">แตะเพื่อคัดลอก</span>
+                    </button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Floating Navbar ===== -->
+        <nav class="floating-nav" id="floatingNav" aria-label="เมนูหลัก" inert>
+            <a href="#" class="float-item active" data-page="dashboard" data-needs="dashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span class="float-label">แดชบอร์ด</span>
+            </a>
+            <a href="#" class="float-item" data-page="view" data-needs="view">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span class="float-label">ภาพสด</span>
+            </a>
+            <a href="#" class="float-item" data-page="log" data-needs="history">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="16" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <span class="float-label">บันทึก</span>
+            </a>
+            <a href="#" class="float-item" data-page="settings">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span class="float-label">ตั้งค่า</span>
+            </a>
+            <a href="#" class="float-item" data-page="misc">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="8" cy="12" r="0.6" fill="currentColor"/>
+                    <circle cx="12" cy="12" r="0.6" fill="currentColor"/>
+                    <circle cx="16" cy="12" r="0.6" fill="currentColor"/>
+                </svg>
+                <svg class="nav-icon misc-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg>
+                <span class="float-label">อื่นๆ</span>
+            </a>
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <button class="float-toggle-btn" id="toggleSidebar" title="แสดงแถบด้านข้าง" aria-label="แสดงแถบด้านข้าง" aria-keyshortcuts="Control+Meta+S Control+Alt+S">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <line x1="9" y1="3" x2="9" y2="21"/>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- ===== Evidence viewer ===== -->
+        <div class="ev-viewer" id="evViewer" role="dialog" aria-modal="true" aria-labelledby="evViewerTitle" hidden>
+            <div class="ev-viewer-backdrop" data-close></div>
+            <div class="ev-viewer-panel">
+                <div class="ev-viewer-media">
+                    <img id="evViewerImg" alt="">
+                    <button type="button" class="ev-nav ev-prev glass-circle-btn" id="evPrev" aria-label="ภาพก่อนหน้า"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg></button>
+                    <button type="button" class="ev-nav ev-next glass-circle-btn" id="evNext" aria-label="ภาพถัดไป"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
+                </div>
+                <div class="ev-viewer-info">
+                    <div class="ev-viewer-head">
+                        <span class="ev-badge" id="evViewerBadge"></span>
+                        <h2 class="ev-viewer-title" id="evViewerTitle">—</h2>
+                        <button type="button" class="glass-circle-btn ev-viewer-close" data-close aria-label="ปิด"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+                    </div>
+                    <dl class="ev-viewer-facts" id="evViewerFacts"></dl>
+                    <p class="ev-viewer-pos" id="evViewerPos"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Progressive blur: content softens as it scrolls under the top edge ===== -->
+        <div class="top-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <!-- ===== Phone: อื่นๆ circle morphs into this card ===== -->
+        <div class="misc-pop-catcher" id="miscCatcher" hidden></div>
+        <div class="misc-pop" id="miscPop" role="dialog" aria-modal="false" aria-labelledby="miscPopTitle" hidden>
+            <div class="misc-pop-inner">
+                <h2 class="misc-pop-title" id="miscPopTitle">อื่นๆ</h2>
+                <div class="misc-pop-group">
+                    <span class="misc-pop-label" id="miscAppearanceLabel">ลักษณะที่ปรากฏ</span>
+                    <div class="segmented appearance-control misc-pop-seg" role="radiogroup" aria-labelledby="miscAppearanceLabel" style="--seg-count: 3">
+                        <button type="button" role="radio" aria-checked="true" data-value="auto">อัตโนมัติ</button>
+                        <button type="button" role="radio" aria-checked="false" data-value="light">สว่าง</button>
+                        <button type="button" role="radio" aria-checked="false" data-value="dark">มืด</button>
+                        <span class="segmented-thumb" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="misc-pop-list">
+                    <button type="button" class="misc-pop-row" id="miscShareQr">
+                        <svg class="misc-pop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="15" y="15" width="5" height="5" rx="0.5"/>
+                            <line x1="15" y1="12" x2="15" y2="14"/>
+                            <line x1="12" y1="15" x2="14" y2="15"/>
+                        </svg>
+                        <span>แชร์คิวอาร์โค้ด</span>
+                        <svg class="misc-pop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+                    </button>
+                    <button type="button" class="misc-pop-row" id="miscOpenPage">
+                        <svg class="misc-pop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="8" cy="12" r="0.6" fill="currentColor"/>
+                            <circle cx="12" cy="12" r="0.6" fill="currentColor"/>
+                            <circle cx="16" cy="12" r="0.6" fill="currentColor"/>
+                        </svg>
+                        <span>ดูหน้าอื่นๆ</span>
+                        <svg class="misc-pop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Main Content ===== -->
+        <main class="content" id="content">
+            <div class="page active" id="page-dashboard">
+                <header class="page-header">
+                    <h1>แดชบอร์ด</h1>
+                    <p class="page-meta">
+                        <span>การตรวจหมวกกันน็อคที่ประตูโรงเรียน</span>
+                        <span class="meta-sep" aria-hidden="true">·</span>
+                        <span id="dashUpdated">อัปเดตล่าสุด —</span>
+                        <span class="sample-badge" id="dashSample" hidden>ข้อมูลตัวอย่าง</span>
+                    </p>
+                </header>
+
+                <div class="dash-floors">
+                    <!-- Floor 0 · Is the system working, and today at a glance -->
+                    <section class="dash-card dash-status floor" style="--floor: 0" aria-labelledby="statusTitle" data-state="running">
+                        <div class="status-main">
+                            <span class="status-light" aria-hidden="true"></span>
+                            <div class="status-text">
+                                <h2 class="status-title" id="statusTitle" aria-live="polite">กำลังตรวจจับ</h2>
+                                <p class="status-desc" id="statusDesc">—</p>
+                            </div>
+                            <button type="button" class="cam-btn status-action ai-action" id="statusAction" data-needs="config">พักการตรวจ</button>
+                        </div>
+                        <div class="today-row">
+                            <div class="today-stat">
+                                <span class="today-label">รถผ่านวันนี้</span>
+                                <span class="today-value"><span id="todayVehicles">0</span><span class="today-unit">คัน</span></span>
+                                <span class="today-note" id="todayRiders">ผู้ขับขี่และผู้ซ้อน 0 คน</span>
+                            </div>
+                            <div class="today-stat" data-key="helmet">
+                                <span class="today-label">สวมหมวกกันน็อค</span>
+                                <span class="today-value"><span id="todayHelmet">0</span><span class="today-unit">คน</span></span>
+                                <span class="today-note" id="todayHelmetPct">0%</span>
+                            </div>
+                            <button type="button" class="today-stat today-link" data-key="noHelmet" id="todayNoHelmetBtn">
+                                <span class="today-label">ไม่สวมหมวกกันน็อค</span>
+                                <span class="today-value"><span id="todayNoHelmet">0</span><span class="today-unit">คน</span></span>
+                                <span class="today-note">ดูภาพหลักฐาน <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Floor 1 · Checks over time -->
+                    <section class="dash-card dash-trend floor" style="--floor: 1" aria-labelledby="trendTitle">
+                        <div class="card-head">
+                            <div>
+                                <h2 class="card-title" id="trendTitle">จำนวนการตรวจ</h2>
+                                <p class="card-summary" id="trendSummary">—</p>
+                            </div>
+                            <div class="segmented" role="radiogroup" aria-label="ช่วงเวลา" id="rangeControl" data-needs="history" style="--seg-count: 3">
+                                <button type="button" role="radio" aria-checked="false" data-days="1">วันนี้</button>
+                                <button type="button" role="radio" aria-checked="true" data-days="7">7 วัน</button>
+                                <button type="button" role="radio" aria-checked="false" data-days="30">30 วัน</button>
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <ul class="chart-legend" aria-hidden="true">
+                            <li data-key="helmet">สวมหมวกกันน็อค</li>
+                            <li data-key="noHelmet">ไม่สวมหมวกกันน็อค</li>
+                        </ul>
+
+                        <div class="chart-wrap" id="trendChart">
+                            <div class="chart-skel" aria-hidden="true"><i style="--h:.55"></i><i style="--h:.7"></i><i style="--h:.4"></i><i style="--h:.8"></i><i style="--h:.6"></i><i style="--h:.35"></i><i style="--h:.65"></i></div>
+                            <svg class="chart-svg" id="trendSvg" role="img" aria-labelledby="trendTitle trendSummary" focusable="false"></svg>
+                            <div class="chart-tip" id="trendTip" hidden></div>
+                        </div>
+                        <p class="chart-hint" id="trendHint"><span class="hint-pointer">ชี้เมาส์ที่แท่งใดก็ได้ หรือเลือกกราฟแล้วกดปุ่มลูกศร</span><span class="hint-touch">แตะที่แท่งใดก็ได้เพื่อดูรายละเอียด หรือลากนิ้วไปตามกราฟ</span></p>
+
+                        <!-- table view of the same numbers, for screen readers -->
+                        <div class="visually-hidden">
+                        <table id="trendTable">
+                            <caption>จำนวนการตรวจ</caption>
+                            <thead><tr><th scope="col">ช่วงเวลา</th><th scope="col">สวมหมวกกันน็อค</th><th scope="col">ไม่สวมหมวกกันน็อค</th><th scope="col">รวม</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        </div>
+                    </section>
+
+                    <!-- Floor 2 · People checked, all time -->
+                    <section data-needs="history" class="dash-card dash-people floor" style="--floor: 2" aria-labelledby="peopleTitle">
+                        <h2 class="card-title" id="peopleTitle">จำนวนคนที่ตรวจแล้ว</h2>
+                        <p class="hero-figure"><span id="peopleTotal">0</span><span class="hero-unit">คน · ทั้งหมด</span></p>
+                        <p class="hero-sub" id="vehiclesTotal">จากรถ 0 คัน</p>
+
+                        <div class="share-bar" id="shareBar" role="img" aria-label="ยังไม่มีการตรวจ"></div>
+                        <div class="share-tip" id="shareTip" role="presentation" hidden></div>
+
+                        <ul class="result-list" id="resultList">
+                            <li class="result" data-key="helmet">
+                                <span class="result-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><polyline points="4.8 8.3 7 10.4 11.2 5.9"/></svg>
+                                </span>
+                                <span class="result-name">สวมหมวกกันน็อค</span>
+                                <span class="result-count" data-count>0</span>
+                                <span class="result-share" data-share>0%</span>
+                            </li>
+                            <li class="result" data-key="noHelmet">
+                                <span class="result-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8"/></svg>
+                                </span>
+                                <span class="result-name">ไม่สวมหมวกกันน็อค</span>
+                                <span class="result-count" data-count>0</span>
+                                <span class="result-share" data-share>0%</span>
+                            </li>
+                        </ul>
+
+                        <p class="dash-empty" id="peopleEmpty" hidden>
+                            ยังไม่มีการตรวจ ตัวเลขจะแสดงที่นี่เมื่อกล้องหน้าประตูนับรถคันแรก
+                        </p>
+                    </section>
+
+                    <!-- Floor 3 · Photos taken -->
+                    <section data-needs="history" class="dash-card dash-photos floor" style="--floor: 3" aria-labelledby="photosTitle">
+                        <div class="photos-main">
+                            <h2 class="card-title" id="photosTitle">จำนวนภาพที่ถ่าย</h2>
+                            <p class="stat-figure" id="photosTotal">0</p>
+                            <p class="stat-caption">ภาพทั้งหมดจากกล้องหน้าประตู</p>
+                        </div>
+                        <div class="photos-side">
+                            <p class="side-figure" id="photosPerPerson">—</p>
+                            <p class="stat-caption">ภาพต่อคนที่ตรวจ</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="page" id="page-view">
+                <header class="page-header">
+                    <h1>ภาพสด</h1>
+                    <p class="page-meta">ภาพจากกล้องหน้าประตูแบบสด</p>
+                </header>
+
+                <div class="cam-grid">
+                    <section class="dash-card cam-card" aria-labelledby="camName">
+                        <div class="cam-head">
+                            <div class="cam-where">
+                                <span class="cam-where-icon"><svg class="cam-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                                <div class="cam-where-text">
+                                    <h2 class="cam-name" id="camName">ประตูหน้าโรงเรียน</h2>
+                                    <input class="cam-name-input" id="camNameInput" type="text" maxlength="40" autocomplete="off" aria-label="ชื่อตำแหน่งกล้อง" hidden>
+                                    <p class="cam-sub" id="camSub">ยังไม่ได้เพิ่มกล้อง · เพิ่มได้ในหน้าตั้งค่า</p>
+                                </div>
+                            </div>
+                            <span class="cam-status" id="camStatus" data-state="offline" role="status">
+                                <span class="cam-dot" aria-hidden="true"></span>
+                                <span id="camStatusText">ไม่มีสัญญาณ</span>
+                            </span>
+                        </div>
+
+                        <div class="cam-stage is-waiting" id="camStage">
+                            <video class="cam-media" id="camVideo" muted playsinline autoplay hidden></video>
+                            <img class="cam-media" id="camImg" alt="ภาพสดจากกล้อง" hidden>
+                            <div class="cam-empty" id="camEmpty">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M16 16v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                                <p class="cam-empty-title">ยังไม่ได้เชื่อมต่อกล้อง</p>
+                                <p class="cam-empty-desc">ภาพจะแสดงที่นี่เมื่อเชื่อมต่อกล้องแล้ว</p>
+                            </div>
+
+                            <span class="cam-chip" aria-hidden="true"><svg class="cam-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="camChipText">ประตูหน้าโรงเรียน</span></span>
+
+                            <svg class="cam-line" id="camLine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                                <line class="cam-line-hit" id="camLineHit" x1="10" y1="65" x2="90" y2="65"/>
+                                <line class="cam-line-glow" id="camLineGlow" x1="10" y1="65" x2="90" y2="65"/>
+                                <line class="cam-line-path" id="camLinePath" x1="10" y1="65" x2="90" y2="65"/>
+                            </svg>
+                            <span class="cam-line-label" id="camLineLabel" aria-hidden="true">เส้นนับ</span>
+                            <button type="button" class="cam-handle" data-end="a" aria-label="จุดเริ่มของเส้นนับ ใช้ปุ่มลูกศรเพื่อเลื่อน" tabindex="-1"></button>
+                            <button type="button" class="cam-handle" data-end="b" aria-label="จุดปลายของเส้นนับ ใช้ปุ่มลูกศรเพื่อเลื่อน" tabindex="-1"></button>
+                        </div>
+
+                        <div class="cam-foot">
+                            <p class="cam-hint" id="camHint">
+                                <span class="cam-hint-swatch" aria-hidden="true"></span>
+                                <span><b>เส้นนับ</b> — วางขวางทางที่รถวิ่งผ่าน ระบบนับเมื่อล้อรถข้ามเส้น แล้วตรวจว่าผู้ขับขี่และผู้ซ้อนสวมหมวกกันน็อคหรือไม่ <span class="sample-badge" id="lineUnlinked">ยังไม่เชื่อมกับระบบ</span></span>
+                            </p>
+                            <label class="switch-row" data-needs="config">
+                                <input type="checkbox" class="switch" id="camOverlay" checked>
+                                <span>แสดงกรอบตรวจจับของ AI</span>
+                            </label>
+                            <div class="cam-actions" data-needs="config">
+                                <button type="button" class="cam-btn" id="camReset" hidden>รีเซ็ตเส้น</button>
+                                <button type="button" class="cam-btn cam-btn-primary" id="camEdit" aria-pressed="false">แก้ไข</button>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="dash-card cam-card plate-cam-card" id="plateCard" aria-labelledby="plateCamName" data-needs="view" hidden>
+                        <div class="cam-head">
+                            <div class="cam-where">
+                                <span class="cam-where-icon plate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6.5 12h3M12 12h5.5"/></svg></span>
+                                <div class="cam-where-text">
+                                    <h2 class="cam-name" id="plateCamName">กล้องหลัง</h2>
+                                    <p class="cam-sub" id="plateCamSub">ถ่ายป้ายทะเบียนเมื่อคนไม่สวมหมวกข้ามเส้น</p>
+                                </div>
+                            </div>
+                            <span class="cam-status" id="plateCamStatus" data-state="loading" role="status">
+                                <span class="cam-dot" aria-hidden="true"></span>
+                                <span id="plateCamStatusText">กำลังโหลด</span>
+                            </span>
+                        </div>
+                        <div class="cam-stage is-waiting" id="plateCamStage">
+                            <img class="cam-media" id="plateCamImg" alt="ภาพสดจากกล้องหลัง" hidden>
+                            <div class="plate-cam-roi" id="plateCamRoi" hidden></div>
+                            <div class="cam-empty" id="plateCamEmpty">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M16 16v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                                <p class="cam-empty-title">ยังไม่มีภาพจากกล้องหลัง</p>
+                            </div>
+                        </div>
+                        <p class="plate-cam-hint" id="plateCamHint"><span class="plate-cam-swatch" aria-hidden="true"></span>กรอบเหลือง = บริเวณที่ระบบมองหาป้ายทะเบียน</p>
+                    </section>
+                </div>
+            </div>
+            <div class="page" id="page-log">
+                <header class="page-header">
+                    <h1>บันทึก</h1>
+                    <p class="page-meta">
+                        <span>ภาพหลักฐานจากกล้องหน้าประตู</span>
+                        <span class="sample-badge" id="evSample" hidden>ข้อมูลตัวอย่าง</span>
+                    </p>
+                </header>
+
+                <section class="dash-card ev-toolbar" aria-label="ตัวกรองภาพหลักฐาน">
+                    <div class="ev-filters">
+                        <div class="segmented ev-seg" role="radiogroup" aria-label="สถานะ" id="evStatus" style="--seg-count: 3">
+                            <button type="button" role="radio" aria-checked="true" data-value="noHelmet">ไม่สวมหมวก <span class="ev-count" data-count="noHelmet"></span></button>
+                            <button type="button" role="radio" aria-checked="false" data-value="all">ทั้งหมด <span class="ev-count" data-count="all"></span></button>
+                            <button type="button" role="radio" aria-checked="false" data-value="helmet">สวมหมวก <span class="ev-count" data-count="helmet"></span></button>
+                            <span class="segmented-thumb" aria-hidden="true"></span>
+                        </div>
+                        <div class="segmented ev-seg" role="radiogroup" aria-label="ช่วงเวลา" id="evPeriod" style="--seg-count: 3">
+                            <button type="button" role="radio" aria-checked="true" data-value="1">วันนี้</button>
+                            <button type="button" role="radio" aria-checked="false" data-value="7">7 วัน</button>
+                            <button type="button" role="radio" aria-checked="false" data-value="30">30 วัน</button>
+                            <span class="segmented-thumb" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <div class="ev-tools">
+                        <label class="ev-search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                            <input type="search" id="evSearch" placeholder="ค้นหารหัสรถหรือทะเบียน" autocomplete="off" enterkeyhint="search" aria-label="ค้นหารหัสรถหรือทะเบียน">
+                        </label>
+                        <button type="button" class="cam-btn ev-download" id="evDownload">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
+                            <span>ดาวน์โหลด (Excel)</span>
+                        </button>
+                    </div>
+                </section>
+
+                <p class="ev-summary" id="evSummary" aria-live="polite">—</p>
+                <div class="ev-groups" id="evGroups"></div>
+                <div class="ev-skel" aria-hidden="true">
+                    <span class="ev-skel-day"></span>
+                    <ul class="ev-skel-grid">
+                        <li><span class="ev-skel-thumb"></span><span class="ev-skel-line"></span><span class="ev-skel-line is-short"></span></li>
+                        <li><span class="ev-skel-thumb"></span><span class="ev-skel-line"></span><span class="ev-skel-line is-short"></span></li>
+                        <li><span class="ev-skel-thumb"></span><span class="ev-skel-line"></span><span class="ev-skel-line is-short"></span></li>
+                        <li><span class="ev-skel-thumb"></span><span class="ev-skel-line"></span><span class="ev-skel-line is-short"></span></li>
+                        <li><span class="ev-skel-thumb"></span><span class="ev-skel-line"></span><span class="ev-skel-line is-short"></span></li>
+                        <li><span class="ev-skel-thumb"></span><span class="ev-skel-line"></span><span class="ev-skel-line is-short"></span></li>
+                    </ul>
+                </div>
+                <div class="ev-empty" id="evEmpty" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><polyline points="21 15 16 10 5 19"/></svg>
+                    <p class="ev-empty-title" id="evEmptyTitle">ไม่มีภาพในช่วงนี้</p>
+                    <p class="ev-empty-desc" id="evEmptyDesc">ลองเปลี่ยนช่วงเวลาหรือสถานะ</p>
+                    <button type="button" class="cam-btn" id="evClear">ล้างตัวกรอง</button>
+                </div>
+                <div class="ev-more-wrap"><button type="button" class="cam-btn" id="evMore" hidden>แสดงเพิ่ม</button></div>
+            </div>
+            <div class="page" id="page-settings">
+                <header class="page-header">
+                    <h1>ตั้งค่า</h1>
+                    <p class="page-meta">การทำงานของระบบและการแสดงผล</p>
+                </header>
+
+                <div class="segmented settings-tabs" role="tablist" aria-label="หมวดการตั้งค่า" id="settingsTabs" data-needs="developer" style="--seg-count: 2">
+                    <button type="button" role="tab" id="tabGeneral" aria-selected="true" aria-controls="settingsGeneral">ทั่วไป</button>
+                    <button type="button" role="tab" id="tabDev" aria-selected="false" aria-controls="settingsDev" tabindex="-1">นักพัฒนา</button>
+                    <span class="segmented-thumb" aria-hidden="true"></span>
+                </div>
+
+                <div class="settings-grid" id="settingsGeneral" role="tabpanel" aria-labelledby="tabGeneral">
+                    <div class="settings-col">
+                        <section data-needs="config" class="dash-card settings-card ai-card" aria-labelledby="aiTitle" data-state="running">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="aiTitle">การตรวจจับด้วย AI</h2>
+                                    <p class="setting-desc ai-state-line"><span class="status-light" aria-hidden="true"></span><span id="aiStateText">—</span></p>
+                                </div>
+                                <button type="button" class="cam-btn ai-action" id="aiAction">พักการตรวจ</button>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h3 class="setting-title" id="modeTitle">โหมดการทำงาน</h3>
+                                    <p class="setting-desc" id="modeDesc">—</p>
+                                </div>
+                                <div class="segmented" role="radiogroup" aria-labelledby="modeTitle" id="modeControl">
+                                    <button type="button" role="radio" aria-checked="true" data-value="manual">ควบคุมเอง</button>
+                                    <button type="button" role="radio" aria-checked="false" data-value="schedule">ตามเวลา</button>
+                                    <span class="segmented-thumb" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                            <div class="schedule" id="scheduleBlock">
+                                <div class="schedule-row">
+                                    <span class="schedule-name">รอบเช้า</span>
+                                    <input type="time" class="time-input" id="morningStart" aria-label="รอบเช้า เริ่ม">
+                                    <span class="schedule-to" aria-hidden="true">–</span>
+                                    <input type="time" class="time-input" id="morningEnd" aria-label="รอบเช้า สิ้นสุด">
+                                </div>
+                                <div class="schedule-row">
+                                    <span class="schedule-name">รอบเย็น</span>
+                                    <input type="time" class="time-input" id="eveningStart" aria-label="รอบเย็น เริ่ม">
+                                    <span class="schedule-to" aria-hidden="true">–</span>
+                                    <input type="time" class="time-input" id="eveningEnd" aria-label="รอบเย็น สิ้นสุด">
+                                </div>
+                                <p class="saved-note" id="scheduleSaved" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"/></svg><span>บันทึกแล้ว</span></p>
+                            </div>
+                        </section>
+
+                        <section data-needs="config" class="dash-card settings-card cams-card" aria-labelledby="camsTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="camsTitle">กล้อง</h2>
+                                    <p class="setting-desc" id="camsDesc">กล้อง IP ที่ระบบใช้ตรวจจับ แตะกล้องเพื่อแก้ไข</p>
+                                </div>
+                                <button type="button" class="cam-btn cams-add" id="camsAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>เพิ่มกล้อง</button>
+                            </div>
+                            <ul class="cams-list" id="camsList" aria-labelledby="camsTitle"><li class="list-skel" aria-hidden="true"><span class="list-skel-dot"></span><span class="list-skel-text"><span></span><span></span></span></li><li class="list-skel" aria-hidden="true"><span class="list-skel-dot"></span><span class="list-skel-text"><span></span><span></span></span></li></ul>
+                            <p class="cams-empty" id="camsEmpty" hidden>ยังไม่มีกล้อง กด “เพิ่มกล้อง” แล้วใส่ที่อยู่ IP ของกล้อง</p>
+                        </section>
+                    </div>
+                    <div class="settings-col">
+                        <section data-needs="config" class="dash-card settings-card" aria-labelledby="retainTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="retainTitle">เก็บภาพหลักฐาน</h2>
+                                    <p class="setting-desc" id="retainDesc">ภาพเก่ากว่านี้จะถูกลบวันละครั้ง สถิติยังอยู่ครบ</p>
+                                </div>
+                                <div class="stepper" role="group" aria-labelledby="retainTitle">
+                                    <button type="button" class="stepper-btn" id="retainMinus" aria-label="ลดจำนวนวัน">−</button>
+                                    <output class="stepper-value" id="retainValue" aria-live="polite">30 วัน</output>
+                                    <button type="button" class="stepper-btn" id="retainPlus" aria-label="เพิ่มจำนวนวัน">+</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="dash-card settings-card" aria-labelledby="appearanceTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="appearanceTitle">ลักษณะที่ปรากฏ</h2>
+                                    <p class="setting-desc">อัตโนมัติจะสลับโหมดสว่างและมืดตามการตั้งค่าของอุปกรณ์</p>
+                                </div>
+                                <div class="segmented appearance-control" role="radiogroup" aria-labelledby="appearanceTitle" id="appearanceControl" style="--seg-count: 3">
+                                    <button type="button" role="radio" aria-checked="true" data-value="auto">อัตโนมัติ</button>
+                                    <button type="button" role="radio" aria-checked="false" data-value="light">สว่าง</button>
+                                    <button type="button" role="radio" aria-checked="false" data-value="dark">มืด</button>
+                                    <span class="segmented-thumb" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section data-needs="users" class="dash-card settings-card users-card" aria-labelledby="usersTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="usersTitle">ผู้ใช้และสิทธิ์</h2>
+                                    <p class="setting-desc">ใครเข้าระบบได้ และแต่ละคนทำอะไรได้บ้าง</p>
+                                </div>
+                                <button type="button" class="cam-btn cams-add" id="usersAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>เพิ่มผู้ใช้</button>
+                            </div>
+                            <ul class="cams-list users-list" id="usersList" aria-labelledby="usersTitle"><li class="list-skel" aria-hidden="true"><span class="list-skel-dot"></span><span class="list-skel-text"><span></span><span></span></span></li><li class="list-skel" aria-hidden="true"><span class="list-skel-dot"></span><span class="list-skel-text"><span></span><span></span></span></li></ul>
+                            <div class="setting-row users-login-row">
+                                <div class="setting-text">
+                                    <h3 class="setting-title" id="loginReqTitle">ต้องเข้าสู่ระบบ</h3>
+                                    <p class="setting-desc" id="loginReqDesc">ทุกคนต้องใส่ชื่อผู้ใช้และรหัสผ่านก่อนเห็นข้อมูล</p>
+                                </div>
+                                <input type="checkbox" class="switch" id="loginRequired" aria-labelledby="loginReqTitle" aria-describedby="loginReqDesc">
+                            </div>
+                            <fieldset class="guest-perms" id="guestPerms" hidden>
+                                <legend>ผู้เยี่ยมชมที่ไม่ได้เข้าสู่ระบบเห็น</legend>
+                                <label class="perm-check"><input type="checkbox" value="dashboard"><span>แดชบอร์ด</span></label>
+                                <label class="perm-check"><input type="checkbox" value="view"><span>ภาพสด</span></label>
+                                <label class="perm-check"><input type="checkbox" value="history"><span>ข้อมูลย้อนหลังทั้งหมด</span></label>
+                                <p class="field-note">ตั้งค่าระบบและจัดการผู้ใช้ต้องเข้าสู่ระบบเสมอ</p>
+                            </fieldset>
+                        </section>
+
+                        <section class="dash-card settings-card account-card" aria-labelledby="accountTitle" id="accountCard" hidden>
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="accountTitle">บัญชี</h2>
+                                    <p class="setting-desc">เข้าสู่ระบบเป็น <b id="accountName">—</b></p>
+                                </div>
+                                <div class="account-actions">
+                                    <button type="button" class="cam-btn" id="pwOpen">เปลี่ยนรหัสผ่าน</button>
+                                    <button type="button" class="cam-btn account-logout" id="logoutBtn">ออกจากระบบ</button>
+                                    <a class="cam-btn cam-btn-primary account-login" id="loginLink" href="login.html" hidden>เข้าสู่ระบบ</a>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
+                <div class="settings-grid dev-panel" id="settingsDev" role="tabpanel" aria-labelledby="tabDev" data-needs="developer" hidden>
+                    <div class="settings-col">
+                        <section class="dash-card settings-card" aria-labelledby="perfTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="perfTitle">ประสิทธิภาพ AI</h2>
+                                    <p class="setting-desc dev-hw" id="devHardware">—</p>
+                                </div>
+                            </div>
+                            <div class="segmented dev-presets" role="radiogroup" aria-label="รูปแบบประสิทธิภาพ" id="devPreset" style="--seg-count: 3">
+                                <button type="button" role="radio" aria-checked="true" data-value="accuracy">แม่นยำสูงสุด</button>
+                                <button type="button" role="radio" aria-checked="false" data-value="lowspec">เครื่องสเปกต่ำ</button>
+                                <button type="button" role="radio" aria-checked="false" data-value="custom">กำหนดเอง</button>
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                            </div>
+                            <p class="dev-note" id="devPresetNote"></p>
+
+                            <div class="dev-rows">
+                                <div class="dev-row">
+                                    <label class="dev-label" for="devModel">ไฟล์โมเดล</label>
+                                    <div class="dev-control dev-model">
+                                        <select id="devModel" class="dev-select"></select>
+                                        <button type="button" class="cam-btn" id="devConvert" disabled>แปลงเป็น ONNX</button>
+                                    </div>
+                                    <p class="dev-help" id="devModelsDir"></p>
+                                </div>
+                                <div class="dev-row">
+                                    <span class="dev-label" id="runtimeLabel">รูปแบบการรัน</span>
+                                    <div class="segmented dev-seg" role="radiogroup" aria-labelledby="runtimeLabel" id="devRuntime" style="--seg-count: 2">
+                                        <button type="button" role="radio" aria-checked="true" data-value="pytorch">PyTorch (.pt)</button>
+                                        <button type="button" role="radio" aria-checked="false" data-value="onnx">ONNX (CPU)</button>
+                                        <span class="segmented-thumb" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                                <div class="dev-row">
+                                    <label class="dev-label" for="devConfidence">ความมั่นใจขั้นต่ำ <output id="devConfidenceOut" for="devConfidence">50%</output></label>
+                                    <input type="range" class="dev-range" id="devConfidence" min="5" max="95" step="5" aria-describedby="devConfidenceHelp">
+                                    <p class="dev-help" id="devConfidenceHelp">สูงขึ้น = พลาดน้อยลงแต่อาจไม่นับบางคัน · ต่ำลง = นับครบขึ้นแต่ผิดได้มากขึ้น</p>
+                                </div>
+                                <div class="dev-row">
+                                    <label class="dev-label" for="devCooldown">กันนับซ้ำ <output id="devCooldownOut" for="devCooldown">2 วินาที</output></label>
+                                    <input type="range" class="dev-range" id="devCooldown" min="0" max="10" step="0.5" aria-describedby="devCooldownHelp">
+                                    <p class="dev-help" id="devCooldownHelp">รถคันเดิมที่ข้ามเส้นซ้ำภายในเวลานี้จะไม่ถูกนับเพิ่ม</p>
+                                </div>
+                                <div class="dev-row">
+                                    <label class="dev-label" for="devImageSize">ขนาดภาพที่ประมวลผล <output id="devImageSizeOut" for="devImageSize">960 px</output></label>
+                                    <input type="range" class="dev-range" id="devImageSize" min="320" max="1280" step="32" aria-describedby="devImageSizeHelp">
+                                    <p class="dev-help" id="devImageSizeHelp">ใหญ่ = เห็นรายละเอียดไกลขึ้นแต่ช้าลง</p>
+                                </div>
+                                <div class="dev-row">
+                                    <span class="dev-label" id="skipLabel">ตรวจภาพ</span>
+                                    <div class="segmented dev-seg" role="radiogroup" aria-labelledby="skipLabel" id="devSkip" style="--seg-count: 3">
+                                        <button type="button" role="radio" aria-checked="true" data-value="0">ทุกเฟรม</button>
+                                        <button type="button" role="radio" aria-checked="false" data-value="1">ข้าม 1</button>
+                                        <button type="button" role="radio" aria-checked="false" data-value="2">ข้าม 2</button>
+                                        <span class="segmented-thumb" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="saved-note" id="devSaved" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"/></svg><span>บันทึกแล้ว</span></p>
+                        </section>
+
+                        <section class="dash-card settings-card" aria-labelledby="logTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="logTitle">บันทึกการทำงานของ AI</h2>
+                                    <p class="setting-desc" id="devLogDesc">ข้อความล่าสุดจากโปรแกรมตรวจจับ</p>
+                                </div>
+                                <button type="button" class="cam-btn" id="devLogRefresh">โหลดใหม่</button>
+                            </div>
+                            <pre class="dev-log" id="devLog" tabindex="0" aria-label="บันทึกการทำงานของ AI">—</pre>
+                            <form class="dev-logpath" id="devLogForm">
+                                <label class="dev-help" for="devLogPath">ไฟล์บันทึกบนคอมพิวเตอร์ศูนย์ควบคุม</label>
+                                <div class="dev-control">
+                                    <input type="text" class="time-input dev-input" id="devLogPath" placeholder="/home/…/ai.log" autocomplete="off" spellcheck="false">
+                                    <button type="submit" class="cam-btn">บันทึก</button>
+                                </div>
+                            </form>
+                        </section>
+                        <section class="dash-card settings-card" aria-labelledby="shareTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="shareTitle">ที่อยู่สำหรับเข้าจากที่อื่น</h2>
+                                    <p class="setting-desc">ใช้ทำคิวอาร์โค้ด “จากที่อื่น” เช่น ที่อยู่ ngrok เว้นว่างเพื่อซ่อน</p>
+                                </div>
+                            </div>
+                            <form class="dev-logpath" id="devShareForm" novalidate>
+                                <div class="dev-control">
+                                    <input type="url" class="time-input dev-input" id="devPublicUrl" placeholder="https://ชื่อ.ngrok-free.dev/dashboard.html" autocomplete="off" spellcheck="false" aria-labelledby="shareTitle">
+                                    <button type="submit" class="cam-btn">บันทึก</button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+
+                    <div class="settings-col">
+                        <section class="dash-card settings-card" aria-labelledby="plateTitle">
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h2 class="setting-title" id="plateTitle">กล้องหลัง (ถ่ายป้ายทะเบียน)</h2>
+                                    <p class="setting-desc">เมื่อคนไม่สวมหมวกข้ามเส้น ถ่ายท้ายรถ เลือกภาพที่คมที่สุด แล้วตัดเฉพาะป้ายทะเบียน</p>
+                                </div>
+                                <input type="checkbox" class="switch" id="plateEnabled" aria-labelledby="plateTitle">
+                            </div>
+                            <form class="plate-form" id="plateForm" novalidate>
+                                <div class="field-group">
+                                    <label class="field"><span class="field-label">ที่อยู่ IP</span><input type="text" id="plateIp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.65"></label>
+                                    <label class="field"><span class="field-label">พอร์ต</span><input type="text" id="platePort" inputmode="numeric" autocomplete="off" placeholder="554"></label>
+                                    <label class="field"><span class="field-label">เส้นทาง</span><input type="text" id="platePath" autocomplete="off" spellcheck="false" placeholder="/Streaming/Channels/101"></label>
+                                    <label class="field"><span class="field-label">ชื่อผู้ใช้</span><input type="text" id="plateUser" autocomplete="off" spellcheck="false" placeholder="admin"></label>
+                                    <label class="field"><span class="field-label">รหัสผ่าน</span><input type="password" id="platePass" autocomplete="new-password" placeholder="ไม่มี"></label>
+                                </div>
+                                <div class="cam-test">
+                                    <button type="button" class="cam-btn" id="plateTest">ทดสอบการเชื่อมต่อ</button>
+                                    <p class="cam-test-result" id="plateTestResult" aria-live="polite"></p>
+                                </div>
+
+                                <div class="dev-row">
+                                    <span class="dev-label">ช่วงเวลาถ่ายหลังข้ามเส้น</span>
+                                    <div class="dev-control plate-window">
+                                        <input type="number" class="time-input dev-num" id="plateStart" min="0" max="15" step="0.5" aria-label="เริ่ม (วินาที)">
+                                        <span aria-hidden="true">–</span>
+                                        <input type="number" class="time-input dev-num" id="plateEnd" min="0" max="15" step="0.5" aria-label="สิ้นสุด (วินาที)">
+                                        <span class="dev-help">วินาที</span>
+                                    </div>
+                                </div>
+
+                                <div class="dev-row">
+                                    <span class="dev-label">กรอบหาป้ายทะเบียน</span>
+                                    <p class="dev-help">ลากบนภาพเพื่อวาดกรอบบริเวณที่ป้ายทะเบียนมักอยู่ ไม่วาด = ใช้ทั้งภาพ</p>
+                                    <div class="plate-stage" id="plateStage">
+                                        <img id="plateImg" alt="ภาพจากกล้องหลัง">
+                                        <div class="plate-empty" id="plateEmpty">ยังไม่มีภาพจากกล้องหลัง</div>
+                                        <div class="plate-roi" id="plateRoi" hidden></div>
+                                    </div>
+                                    <div class="dev-control">
+                                        <button type="button" class="cam-btn" id="plateRoiClear">ล้างกรอบ</button>
+                                    </div>
+                                </div>
+
+                                <p class="field-error" id="plateError" role="alert" hidden></p>
+                                <div class="dev-actions">
+                                    <button type="button" class="cam-btn" id="plateUndo">ยกเลิกการแก้ไข</button>
+                                    <button type="submit" class="cam-btn cam-btn-primary" id="plateSave">บันทึกกล้องหลัง</button>
+                                </div>
+                            </form>
+                        </section>
+
+                        <section class="dash-card settings-card danger-card" aria-labelledby="dangerTitle">
+                            <h2 class="setting-title" id="dangerTitle">การดูแลระบบ</h2>
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h3 class="setting-title">ลบภาพเก่าตอนนี้</h3>
+                                    <p class="setting-desc" id="dangerOldDesc">ลบภาพหลักฐานที่เก่ากว่าระยะเวลาเก็บ ไม่ต้องรอรอบประจำวัน สถิติยังอยู่ครบ</p>
+                                </div>
+                                <button type="button" class="cam-btn danger-btn" data-action="delete-old-photos">ลบภาพเก่า</button>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-text">
+                                    <h3 class="setting-title">ปิดโปรแกรม AI</h3>
+                                    <p class="setting-desc">คืนหน่วยความจำและการ์ดจอทั้งหมด เปิดใหม่ได้ด้วยปุ่มเริ่มการตรวจ</p>
+                                </div>
+                                <button type="button" class="cam-btn danger-btn" data-action="shutdown-ai">ปิดโปรแกรม AI</button>
+                            </div>
+                            <div class="setting-row danger-reset">
+                                <div class="setting-text">
+                                    <h3 class="setting-title">รีเซ็ตข้อมูลทั้งหมด</h3>
+                                    <p class="setting-desc">ลบตัวเลขสถิติและภาพหลักฐานทั้งหมด ย้อนกลับไม่ได้ พิมพ์คำว่า <b>รีเซ็ต</b> เพื่อยืนยัน</p>
+                                </div>
+                                <div class="dev-control">
+                                    <input type="text" class="time-input dev-input" id="resetConfirm" autocomplete="off" placeholder="รีเซ็ต" aria-label="พิมพ์ รีเซ็ต เพื่อยืนยัน">
+                                    <button type="button" class="cam-btn danger-btn danger-solid" id="resetBtn" data-action="reset-data" disabled>รีเซ็ต</button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            <div class="page" id="page-misc">
+                <h1>อื่นๆ</h1>
+                <p>ข้อมูลและเครื่องมือเพิ่มเติม</p>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="cam-sheet" id="camSheet" aria-labelledby="camSheetTitle">
+        <form class="cam-sheet-form" id="camForm" novalidate>
+            <header class="cam-sheet-head">
+                <button type="button" class="sheet-text-btn" id="camSheetCancel">ยกเลิก</button>
+                <h2 class="cam-sheet-title" id="camSheetTitle">เพิ่มกล้อง</h2>
+                <button type="submit" class="sheet-text-btn sheet-done" id="camSheetSave">บันทึก</button>
+            </header>
+            <div class="cam-sheet-body">
+                <div class="field-group">
+                    <label class="field">
+                        <span class="field-label">ชื่อ</span>
+                        <input type="text" id="cfName" maxlength="40" autocomplete="off" placeholder="เช่น กล้อง 1" required>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">สถานที่</span>
+                        <input type="text" id="cfLocation" maxlength="60" autocomplete="off" placeholder="เช่น ประตูหน้าโรงเรียน">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">ที่อยู่ IP</span>
+                        <input type="text" id="cfIp" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.64" required aria-describedby="cfIpError">
+                    </label>
+                </div>
+                <p class="field-error" id="cfIpError" hidden></p>
+
+                <details class="field-more" id="cfMore">
+                    <summary>พอร์ต เส้นทาง และรหัสผ่านของกล้อง</summary>
+                    <div class="field-group">
+                        <label class="field">
+                            <span class="field-label">พอร์ต</span>
+                            <input type="text" id="cfPort" inputmode="numeric" autocomplete="off" placeholder="554">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">เส้นทาง</span>
+                            <input type="text" id="cfPath" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="/Streaming/Channels/101">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">ชื่อผู้ใช้</span>
+                            <input type="text" id="cfUser" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="admin">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">รหัสผ่าน</span>
+                            <input type="password" id="cfPass" autocomplete="new-password" placeholder="ไม่มี">
+                        </label>
+                    </div>
+                    <p class="field-note">ดูได้จากคู่มือหรือสติกเกอร์ใต้กล้อง ถ้าไม่แน่ใจให้เว้นว่างไว้</p>
+                </details>
+                <p class="field-url" id="cfUrl" aria-label="ที่อยู่สตรีม"></p>
+
+                <div class="field-group">
+                    <label class="field field-switch">
+                        <span class="field-label">ใช้ตรวจจับ</span>
+                        <input type="checkbox" class="switch" id="cfEnabled" checked>
+                    </label>
+                </div>
+
+                <div class="cam-test">
+                    <button type="button" class="cam-btn" id="cfTest">ทดสอบการเชื่อมต่อ</button>
+                    <p class="cam-test-result" id="cfTestResult" aria-live="polite"></p>
+                </div>
+
+                <button type="button" class="sheet-delete" id="cfDelete" hidden>ลบกล้องนี้</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="cam-sheet" id="pwSheet" aria-labelledby="pwSheetTitle">
+        <form class="cam-sheet-form" id="pwForm" novalidate>
+            <header class="cam-sheet-head">
+                <button type="button" class="sheet-text-btn" id="pwCancel">ยกเลิก</button>
+                <h2 class="cam-sheet-title" id="pwSheetTitle">เปลี่ยนรหัสผ่าน</h2>
+                <button type="submit" class="sheet-text-btn sheet-done" id="pwSave">บันทึก</button>
+            </header>
+            <div class="cam-sheet-body">
+                <input type="text" class="visually-hidden" id="pwUser" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+                <div class="field-group">
+                    <label class="field">
+                        <span class="field-label">ปัจจุบัน</span>
+                        <input type="password" id="pwCurrent" autocomplete="current-password" required>
+                    </label>
+                </div>
+                <div class="field-group">
+                    <label class="field">
+                        <span class="field-label">ใหม่</span>
+                        <input type="password" id="pwNew" autocomplete="new-password" minlength="8" placeholder="อย่างน้อย 8 ตัว" required>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">ยืนยัน</span>
+                        <input type="password" id="pwConfirm" autocomplete="new-password" placeholder="พิมพ์อีกครั้ง" required>
+                    </label>
+                </div>
+                <p class="field-error" id="pwError" role="alert" hidden></p>
+                <p class="field-note">เครื่องอื่นที่เข้าสู่ระบบด้วยบัญชีนี้จะถูกออกจากระบบ</p>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="cam-sheet" id="userSheet" aria-labelledby="userSheetTitle">
+        <form class="cam-sheet-form" id="userForm" novalidate>
+            <header class="cam-sheet-head">
+                <button type="button" class="sheet-text-btn" id="userCancel">ยกเลิก</button>
+                <h2 class="cam-sheet-title" id="userSheetTitle">เพิ่มผู้ใช้</h2>
+                <button type="submit" class="sheet-text-btn sheet-done" id="userSave">บันทึก</button>
+            </header>
+            <div class="cam-sheet-body">
+                <div class="field-group">
+                    <label class="field">
+                        <span class="field-label">ชื่อผู้ใช้</span>
+                        <input type="text" id="ufName" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="เช่น teacher1">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">รหัสผ่าน</span>
+                        <input type="password" id="ufPass" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัว">
+                    </label>
+                </div>
+                <p class="field-error" id="ufError" role="alert" hidden></p>
+
+                <div class="role-presets" role="group" aria-label="ตั้งสิทธิ์แบบสำเร็จรูป">
+                    <span class="role-presets-label">ตั้งเป็น</span>
+                    <button type="button" class="cam-btn" data-preset="user">ผู้ใช้</button>
+                    <button type="button" class="cam-btn" data-preset="admin">ผู้ดูแล</button>
+                </div>
+                <fieldset class="field-group perm-list" id="ufPerms">
+                    <legend class="visually-hidden">สิทธิ์</legend>
+                    <label class="perm-row"><input type="checkbox" class="switch" value="dashboard"><span class="perm-text"><span class="perm-name">แดชบอร์ด</span><span class="perm-desc">สถานะระบบและตัวเลขวันนี้</span></span></label>
+                    <label class="perm-row"><input type="checkbox" class="switch" value="view"><span class="perm-text"><span class="perm-name">ภาพสด</span><span class="perm-desc">ดูภาพจากกล้อง</span></span></label>
+                    <label class="perm-row"><input type="checkbox" class="switch" value="history"><span class="perm-text"><span class="perm-name">ข้อมูลย้อนหลังทั้งหมด</span><span class="perm-desc">กราฟ 7–30 วัน ยอดรวม และภาพหลักฐาน</span></span></label>
+                    <label class="perm-row"><input type="checkbox" class="switch" value="config"><span class="perm-text"><span class="perm-name">ตั้งค่าระบบ</span><span class="perm-desc">เปิด/พักการตรวจ กล้อง เส้นนับ การเก็บภาพ</span></span></label>
+                    <label class="perm-row"><input type="checkbox" class="switch" value="users"><span class="perm-text"><span class="perm-name">จัดการผู้ใช้</span><span class="perm-desc">เพิ่มผู้ใช้ กำหนดสิทธิ์ เปิด/ปิดหน้าเข้าสู่ระบบ</span></span></label>
+                    <label class="perm-row"><input type="checkbox" class="switch" value="developer"><span class="perm-text"><span class="perm-name">นักพัฒนา</span><span class="perm-desc">ประสิทธิภาพ AI กล้องหลัง บันทึก AI และการรีเซ็ตข้อมูล</span></span></label>
+                </fieldset>
+
+                <button type="button" class="sheet-delete" id="ufDelete" hidden>ลบผู้ใช้นี้</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="system.js"></script>
+    <script src="node.js"></script>
+    <script src="evidence.js"></script>
+    <script src="settings.js"></script>
+    <script src="api.js"></script>
+    <script src="cameras.js"></script>
+    <script src="account.js"></script>
+    <script src="users.js"></script>
+    <script src="dev.js"></script>
+    <script src="qr.js"></script>
+    <script src="share.js"></script>
+    <script src="platecam.js"></script>
+</body>
+</html>

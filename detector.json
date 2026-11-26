@@ -1,0 +1,27 @@
+{
+  "preset": "accuracy",
+  "model": "",
+  "runtime": "pytorch",
+  "confidence": 0.5,
+  "cooldown": 2.0,
+  "imageSize": 1280,
+  "frameSkip": 0,
+  "aiLog": "",
+  "publicUrl": "https://jumble-thinness-ditch.ngrok-free.dev/dashboard.html",
+  "plate": {
+    "enabled": true,
+    "ip": "0.0.0.0",
+    "port": 554,
+    "path": "",
+    "username": "",
+    "password": "",
+    "windowStart": 0.5,
+    "windowEnd": 5.5,
+    "roi": {
+      "x": 0.0588,
+      "y": 0.0311,
+      "w": 0.8738,
+      "h": 0.9237
+    }
+  }
+}

@@ -1,0 +1,366 @@
+/* Login page: stands alone so only this small file is public before signing in. */
+:root,
+[data-theme="dark"] {
+    color-scheme: dark; /* native controls (checkbox) follow the chosen theme, not just the OS */
+    --bg-page: #161618;
+    --card-bg: #262628;
+    --field-bg: rgba(255, 255, 255, 0.07);
+    --field-bg-solid: #333335; /* --field-bg over --card-bg, for browser autofill */
+    --field-line: rgba(255, 255, 255, 0.09);
+    --text-primary: #f5f5f7;
+    --text-secondary: #98989d;
+    --text-tertiary: #8e8e93;
+    --accent: #0a84ff;
+    --accent-hover: #2b95ff;
+    --accent-pressed: #0070e0;
+    --danger: #ff453a;
+    --control-hover: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --bg-page: #f0f0f5;
+    --card-bg: #ffffff;
+    --field-bg: #f2f2f7;
+    --field-bg-solid: #f2f2f7;
+    --field-line: rgba(0, 0, 0, 0.10);
+    --text-primary: #1d1d1f;
+    --text-secondary: #56565b;
+    --text-tertiary: #6e6e73;
+    --accent: #007aff;
+    --accent-hover: #1a87ff;
+    --accent-pressed: #0062cc;
+    --danger: #d70015;
+    --control-hover: rgba(0, 0, 0, 0.05);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 40px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-contrast: more) {
+    [data-theme="dark"] { --field-line: rgba(255, 255, 255, 0.35); --accent: #409cff; --accent-hover: #5aa9ff; --accent-pressed: #1f8aff; }
+    [data-theme="light"] { --field-line: rgba(0, 0, 0, 0.35); --accent: #0040dd; --accent-hover: #0a4ff0; --accent-pressed: #0030a8; --text-secondary: #3a3a3c; }
+}
+
+*, ::before, ::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* the hidden attribute always wins over component display rules */
+[hidden] { display: none !important; }
+
+html {
+    font-family: -apple-system, BlinkMacSystemFont, 'Anuphan', 'SF Pro Text', 'Sukhumvit Set', 'Thonburi',
+                 'Noto Sans Thai', 'Leelawadee UI', 'Helvetica Neue', Helvetica, Arial, Tahoma, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light dark;
+}
+
+body {
+    min-height: 100dvh;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5; /* Thai stacks marks above and below the line: never go tight */
+}
+
+button, a, input { -webkit-tap-highlight-color: transparent; }
+
+.preload * { transition: none !important; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.login {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(380px, 100%);
+    padding: 40px 32px 32px;
+    border-radius: 24px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    /* the page's one entrance: the card settles in, its contents arrive with it */
+    animation: settle 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes settle {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 359px) {
+    .login-card { padding: 32px 20px 24px; }
+}
+
+.login-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.login-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.login-sub {
+    margin: 8px 0 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: center;
+    text-wrap: pretty;
+}
+
+/* Grouped inset fields, like a Settings list: one rounded group, hairline between rows. */
+.login-fields {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    background: var(--field-bg);
+}
+
+.login-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-field:first-child { border-radius: 12px 12px 0 0; }
+.login-field:last-child { border-radius: 0 0 12px 12px; }
+
+.login-field + .login-field {
+    border-top: 0.5px solid var(--field-line);
+}
+
+/* Rings sit on overlays, above the input, so an autofilled field cannot paint over them. */
+.login-field::after,
+.login-fields::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px transparent;
+    transition: box-shadow 0.15s ease;
+}
+
+.login-field + .login-field::after { top: -0.5px; }
+
+.login-field:focus-within::after { box-shadow: inset 0 0 0 2px var(--accent); }
+
+.login-fields.invalid::after { box-shadow: inset 0 0 0 1.5px var(--danger); }
+.login-fields.invalid .login-field:focus-within::after { box-shadow: inset 0 0 0 2px var(--danger); }
+
+.login-field input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: none;
+    border-radius: inherit;
+    background: none;
+    font: inherit;
+    font-size: 17px; /* 16px+ keeps iOS from zooming in */
+    line-height: 1.4;
+    color: var(--text-primary);
+    caret-color: var(--accent);
+    outline: none;
+}
+
+.login-field input::placeholder { color: var(--text-tertiary); opacity: 1; }
+
+.login-field input:-webkit-autofill {
+    -webkit-box-shadow: inset 0 0 0 100px var(--field-bg-solid);
+    -webkit-text-fill-color: var(--text-primary);
+    caret-color: var(--accent);
+}
+
+.login-field-pass input { padding-right: 52px; }
+
+.login-reveal {
+    position: absolute;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: var(--text-secondary);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.login-reveal svg { width: 20px; height: 20px; }
+.login-reveal .eye-closed,
+.login-reveal[aria-pressed="true"] .eye-open { display: none; }
+.login-reveal[aria-pressed="true"] .eye-closed { display: block; }
+.login-reveal[aria-pressed="true"] { color: var(--text-primary); }
+
+@media (hover: hover) {
+    .login-reveal:hover { color: var(--text-primary); background: var(--control-hover); }
+    .login-submit:not(:disabled):hover { background: var(--accent-hover); }
+}
+
+.login-reveal:active { background: var(--control-hover); color: var(--text-primary); }
+
+.login-reveal:focus-visible,
+.login-remember input:focus-visible,
+.login-submit:focus-visible,
+.login-guest:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.login-reveal:focus-visible { outline-offset: -2px; }
+
+.login-remember {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.login-remember input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+}
+
+.login-error {
+    width: 100%;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--danger);
+    text-align: center;
+    font-variant-numeric: tabular-nums; /* the lockout countdown doesn't jitter */
+    animation: appear 0.2s ease-out;
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+}
+
+.login-submit {
+    position: relative;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 16px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #fff;
+    transition: background-color 0.15s ease, opacity 0.2s ease;
+}
+
+/* pressed: the fill darkens at once, then eases back on release */
+.login-submit:not(:disabled):active {
+    background: var(--accent-pressed);
+    transition-duration: 0s;
+}
+
+.login-submit:disabled { opacity: 0.5; }
+.login-submit.busy:disabled { opacity: 1; } /* working, not unavailable */
+
+.login-submit-text { transition: opacity 0.15s ease; }
+
+.login-spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    animation: spin 0.8s linear infinite;
+}
+
+.login-submit.busy .login-spinner { opacity: 1; }
+.login-submit.busy .login-submit-text { opacity: 0; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.login-guest {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media (hover: hover) {
+    .login-guest:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.login-guest:active { opacity: 0.6; }
+
+.login-help {
+    margin-top: 24px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.login-guest + .login-help { margin-top: 16px; }
+
+/* wrong password: a short, decaying head-shake, like the macOS login window */
+.shake { animation: shake 0.36s ease-out; }
+
+@keyframes shake {
+    15% { transform: translateX(-6px); }
+    35% { transform: translateX(5px); }
+    55% { transform: translateX(-3px); }
+    75% { transform: translateX(1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* keep the entrance as a plain fade; drop movement */
+    .login-card { animation-name: fade; animation-duration: 0.2s; }
+    .shake { animation: none; }
+    .login-spinner { animation-duration: 2s; }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+}
